@@ -13,8 +13,7 @@ export const meta = {
 
 export const intro = {
  label: "Why BesideYou",
- title: "We only get paid when a qualified call lands.",
- lead: "Most firms charge you every month, whether calls happen or not. We work the other way round: the system is yours, and we only get paid when a call happens.",
+ title: "Your fee follows the calls that land.",
 } as const;
 
 // Four beats of the pinned flight scene. `at` is where each beat starts on the scroll track (0 to 1).

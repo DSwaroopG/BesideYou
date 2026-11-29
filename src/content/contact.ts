@@ -10,8 +10,7 @@ export const meta = {
 } as const;
 
 export const intro = {
- title: "Let’s plan your first calls.",
- lead: "Bring your hard questions. This call is you doing diligence on us, not us pitching you.",
+ title: "Let’s plan your first calls. Bring the hard questions.",
 } as const;
 
 export const next = {
@@ -51,7 +50,7 @@ export const form = {
 // /contact/sent: shown after a brief is sent without JavaScript.
 export const sent = {
  metaTitle: "Brief received | BesideYou",
- title: "Got it.",
+ title: "Got it. We’ll reply within one working day.",
  lead: "We’ll reply within one working day to set a time.",
  link: "While you wait, see how it works",
 } as const;

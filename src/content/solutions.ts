@@ -14,7 +14,6 @@ export const meta = {
 export const intro = {
  label: "Solutions",
  title: "The whole job, from finding your buyers to booking the call.",
- lead: "We find your buyers, write to them, follow up and put calls on your calendar. You pay only when a call with the right buyer actually happens.",
 } as const;
 
 // The six parts, in plain words (owner feedback 2026-11-21: too much text, some of it confusing).
@@ -121,15 +120,13 @@ export const firstEmail = {
 
 export const offer = {
  eyebrow: "One offer",
- title: "Pay Per Qualified Call.", // LOCKED offer name.
- line: "You don’t pay for emails sent or hours worked. You pay only when a call with the right buyer actually happens.",
+ title: "Pay Per Qualified Call: tied to calls, not emails or hours.", // Keeps the LOCKED offer name.
  link: "Why it works this way",
 } as const;
 
 export const who = {
  eyebrow: "Who it’s for",
  title: "Founder-led B2B firms where the founder still sells.",
- line: "These are the markets we started with. If you run a founder-led B2B firm and you still do the selling, we should talk.",
  link: "See who we help",
 } as const;
 

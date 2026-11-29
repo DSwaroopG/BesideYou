@@ -23,7 +23,7 @@ export default function HowItWorksPage() {
   <PageBreadcrumb name="How it works" path="/how-it-works" />
   <FaqData items={faq.items} />
   <ScrollReveal selector=".hw-rv" />
-  <PageIntro label={intro.label} title={intro.title} lead={intro.lead} />
+  <PageIntro label={intro.label} title={intro.title} />
 
   <HowStages />
 

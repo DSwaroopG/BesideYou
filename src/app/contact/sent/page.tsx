@@ -9,7 +9,7 @@ export const metadata = pageMetadata(sent.metaTitle, sent.lead, "/contact/sent",
 
 export default function ContactSentPage() {
  return <>
-  <PageIntro title={sent.title} lead={sent.lead} />
+  <PageIntro title={sent.title} />
   <section className="by-section by-grid">
    <Link className="by-text-link by-span4" href="/how-it-works">{sent.link}<span aria-hidden="true">↗</span></Link>
   </section>

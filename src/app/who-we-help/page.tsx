@@ -21,7 +21,7 @@ export default function WhoWeHelpPage() {
  return <>
   <PageBreadcrumb name="Who we help" path="/who-we-help" />
   <ScrollReveal selector=".ww-rv" />
-  <PageIntro label={intro.label} title={intro.title} lead={intro.lead} />
+  <PageIntro label={intro.label} title={intro.title} />
 
   <WhoExamples />
 

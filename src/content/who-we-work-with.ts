@@ -17,7 +17,6 @@ export const intro = {
  label: "Who we help",
  // LOCKED who-it-is-for line.
  title: "For founder-led teams whose growth still depends on reaching the right buyers, not more of them.",
- lead: "B2B firms where the founder still does the selling and has no time left to go looking for clients. We do the looking, and you take the calls.",
 } as const;
 
 // The four examples follow the brief's locked hero rotation (AI and data teams / software studios /

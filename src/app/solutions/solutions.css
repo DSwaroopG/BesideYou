@@ -12,14 +12,13 @@
 .sl-offer { align-items:start; }
 .sl-promise { display:flex; align-items:center; gap:18px; font-size:clamp(30px,4vw,50px); line-height:1.1; letter-spacing:-.02em; font-weight:500; color:var(--ink); }
 .sl-promise::before { content:""; flex:0 0 14px; width:14px; height:14px; background:var(--gold); }
-.sl-offer-line { margin-top:20px; }
+.sl-offer h2 + .by-text-link,.sl-who + .by-text-link { margin-top:20px; }
 
 /* ---------- Who needs it ---------- */
 .sl-who { display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0; list-style:none; }
 .sl-who a { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; border:1px solid var(--rule); color:var(--ink); text-decoration:none; transition:border-color .2s,transform .25s var(--sl-ease,cubic-bezier(.22,1,.36,1)); }
 .sl-who a span { color:var(--accent); }
 .sl-who a:hover { border-color:var(--ink); transform:translateY(-2px); }
-.sl-who-line { margin-top:20px; max-width:520px; }
 
 /* ---------- How it works ---------- */
 

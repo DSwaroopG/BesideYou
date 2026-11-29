@@ -12,8 +12,6 @@ export const meta = {
 export const intro = {
  label: "How it works",
  title: "What happens after you say yes.",
- // LOCKED bridge line.
- lead: "The system sits on your side of the desk, yours to keep, and you pay only when a qualified call actually happens.",
 } as const;
 
 export const stagesHead = {

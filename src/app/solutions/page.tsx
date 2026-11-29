@@ -20,7 +20,7 @@ export default function SolutionsPage() {
  return <>
   <PageBreadcrumb name="Solutions" path="/solutions" /><ServiceData />
   <ScrollReveal selector=".sl-rv" />
-  <PageIntro label={intro.label} title={intro.title} lead={intro.lead} />
+  <PageIntro label={intro.label} title={intro.title} />
 
   {/* The six parts as short cards; the detail opens on tap (components/solution-cards.tsx). */}
   <section className="by-section" aria-labelledby="sl-system-title">
@@ -36,18 +36,13 @@ export default function SolutionsPage() {
   </section>
 
   <section className="by-section by-grid sl-offer" aria-labelledby="sl-offer-title">
-   <div className="by-span5 sl-rv sl-rise"><p className="by-eyebrow">{offer.eyebrow}</p><h2 id="sl-offer-title" style={{ marginTop: 8 }}>{offer.title}</h2></div>
-   <div className="by-span7 sl-rv sl-rise">
-    <p className="by-lead sl-offer-line">{offer.line}</p>
-    <Link className="by-text-link" href="/why-besideyou">{offer.link}<span aria-hidden="true">↗</span></Link>
-   </div>
+   <div className="by-span8 sl-rv sl-rise"><p className="by-eyebrow">{offer.eyebrow}</p><h2 id="sl-offer-title" style={{ marginTop: 8 }}>{offer.title}</h2><Link className="by-text-link" href="/why-besideyou">{offer.link}<span aria-hidden="true">↗</span></Link></div>
   </section>
 
   <section className="by-section" aria-labelledby="sl-who-title">
    <div className="by-grid"><SectionHead eyebrow={who.eyebrow} title={who.title} id="sl-who-title" />
     <div className="by-span7 sl-rv sl-rise">
      <ul className="sl-who">{examples.map(example => <li key={example.id}><Link href={`/who-we-help#${example.id}`}>{example.name}<span aria-hidden="true">↗</span></Link></li>)}</ul>
-     <p className="sl-who-line">{who.line}</p>
      <Link className="by-text-link" href="/who-we-help">{who.link}<span aria-hidden="true">↗</span></Link>
     </div>
    </div>

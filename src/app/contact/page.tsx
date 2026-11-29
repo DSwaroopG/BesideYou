@@ -11,7 +11,7 @@ export const metadata = pageMetadata(meta.title, meta.description, "/contact", t
 export default function ContactPage() {
  return <>
   <PageBreadcrumb name={CTA_TEXT} path="/contact" />
-  <PageIntro title={intro.title} lead={intro.lead} />
+  <PageIntro title={intro.title} />
   <ContactExperience />
  </>;
 }
