@@ -1,3 +1,4 @@
+import { CTA_TEXT } from "@/content/cta";
 import { pageMetadata } from "@/lib/metadata";
 import { PageBreadcrumb } from "@/components/structured-data";
 import { PageIntro } from "@/components/structure";
@@ -9,7 +10,7 @@ export const metadata = pageMetadata(meta.title, meta.description, "/contact", t
 
 export default function ContactPage() {
  return <>
-  <PageBreadcrumb name="Book a strategy call" path="/contact" />
+  <PageBreadcrumb name={CTA_TEXT} path="/contact" />
   <PageIntro title={intro.title} lead={intro.lead} />
   <ContactExperience />
  </>;

@@ -138,23 +138,10 @@
 .sc-num { position:absolute; top:22px; right:24px; font:400 12px/1.6 var(--font-plex),monospace; letter-spacing:.08em; color:var(--ink-30); }
 .sc-name { margin-top:18px; font-size:22px; line-height:1.25; letter-spacing:-.01em; }
 .sc-line { margin-top:8px; font-size:16px; line-height:1.5; color:var(--ink-70); }
-.sc-more { margin-top:auto; padding-top:18px; border-top:0; }
-.sc-more summary { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:52px; margin:0 -24px; padding:0 24px; border-top:1px solid var(--rule); cursor:pointer; list-style:none; font:400 12px/1.5 var(--font-plex),monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); transition:background-color .2s; }
-.sc-more summary::-webkit-details-marker { display:none; }
-.sc-more summary:hover { background:var(--tint); }
-.sc-more summary i { font-style:normal; font-size:18px; line-height:1; transition:transform .35s var(--sl-ease); }
-.sc-more[open] summary i { transform:rotate(45deg); }
-.sc-body { padding:4px 0 22px; }
-.sc-body p { font-size:15px; line-height:1.6; color:var(--ink-70); }
-.sc-body .sc-gets { margin-top:12px; color:var(--ink); }
-.sc-gets span { font:400 11px/1.6 var(--font-plex),monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-45); }
-@supports (interpolate-size:allow-keywords) {
- .sc-more { interpolate-size:allow-keywords; }
- .sc-more::details-content { block-size:0; overflow:clip; transition:block-size .45s var(--sl-ease),content-visibility .45s allow-discrete; }
- .sc-more[open]::details-content { block-size:auto; }
-}
-.sc-more[open] .sc-body { animation:sc-open .45s var(--sl-ease) both; }
-@keyframes sc-open { from { opacity:0; transform:translateY(-4px); } }
+/* What the client gets, as the card's footer. The method itself stays off the page (2026-11-29). */
+.sc-gets { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:auto -24px 0; padding:16px 24px 18px; border-top:1px solid var(--rule); font-size:15px; line-height:1.45; color:var(--ink); }
+.sc-card > .sc-line { margin-bottom:20px; }
+.sc-gets span { font:400 12px/1.6 var(--font-plex),monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-45); }
 .sc-card[data-arrived] { border-color:var(--accent); }
 .sl-keep { margin-top:28px; font-size:clamp(18px,1.6vw,21px); line-height:1.55; color:var(--ink); max-width:520px; }
 
@@ -168,11 +155,11 @@
 @media (max-width:767px) {
  .sc-grid { grid-template-columns:minmax(0,1fr); gap:12px; margin-top:32px; }
  .sc-card { padding:20px 20px 0; }
- .sc-more summary { margin:0 -20px; padding:0 20px; }
+ .sc-gets { margin-inline:-20px; padding-inline:20px; }
  .sc-name { font-size:20px; }
 }
 @media (prefers-reduced-motion:reduce) {
- .sc-card,.sc-card *,.sc-more::details-content { transition:none!important; animation:none!important; }
+ .sc-card,.sc-card * { transition:none!important; animation:none!important; }
  .sc-card:hover { transform:none; }
 }
 
@@ -184,15 +171,11 @@
  .sc-num { display:none; }
  .sc-name { grid-column:2; margin-top:0; font-size:17px; }
  .sc-line { grid-column:2; margin-top:4px; font-size:14.5px; }
- .sc-more { grid-column:1 / -1; margin-top:12px; }
- .sc-more summary { margin:0 -16px; padding:0 16px; }
+ .sc-card > .sc-line { margin-bottom:14px; }
+ .sc-gets { grid-column:1 / -1; margin-inline:-16px; padding:12px 16px 14px; font-size:14.5px; }
  .sl-promise { font-size:24px; }
  .sl-provide li { font-size:15px; }
  .sl-keep { font-size:16px; }
  .sl-close h2 { font-size:25px; }
  .sl-close .sl-close-line { font-size:16px; }
-}
-@media (max-width:767px) {
- .sc-more { margin-top:14px; padding-top:0; }
- .sc-more summary { min-height:44px; }
 }

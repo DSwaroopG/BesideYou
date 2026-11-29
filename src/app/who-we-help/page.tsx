@@ -11,8 +11,8 @@ import "./who.css";
 export const metadata = pageMetadata(meta.title, meta.description, "/who-we-help", true);
 
 // .ww-rv marks a scroll-in reveal (ScrollReveal + who.css).
-function SectionHead({ eyebrow, title, id }: { eyebrow: string; title: string; id: string }) {
- return <div className="by-span5 ww-rv ww-rise"><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
+function SectionHead({ eyebrow, title, id, wide = false }: { eyebrow: string; title: string; id: string; wide?: boolean }) {
+ return <div className={`${wide ? "by-span8" : "by-span5"} ww-rv ww-rise`}><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
 }
 
 // Who We Help (route renamed from /who-we-work-with, which redirects here). The reasons that used to
@@ -27,7 +27,7 @@ export default function WhoWeHelpPage() {
 
   {/* Fit signs and the reasons we say no, as one tap-to-answer check (static marked list without JS). */}
   <section className="by-section" aria-labelledby="ww-fit-title">
-   <div className="by-grid ww-check-head"><SectionHead eyebrow={fitCheck.eyebrow} title={fitCheck.title} id="ww-fit-title" /><p className="by-span7 by-lead ww-rv ww-rise">{fitCheck.lead}</p></div>
+   <div className="by-grid ww-check-head"><SectionHead eyebrow={fitCheck.eyebrow} title={fitCheck.title} id="ww-fit-title" wide /></div>
    <WhoFitCheck />
   </section>
 

@@ -2,6 +2,7 @@
 // Source of truth: docs/besideyou-company-context.md and docs/website-build-brief-swaroop.md.
 // Lines marked LOCKED must not be reworded. All other lines are drafts pending owner review.
 // Rules: no prices, no em dashes, never call BesideYou an agency, no made-up numbers, no volume promises.
+import { CTA } from "@/content/cta";
 
 export const meta = {
  title: "How It Works: Cold Email, Pay Per Qualified Call | BesideYou",
@@ -120,8 +121,7 @@ export const setup = {
 
 export const qualified = {
  eyebrow: "What counts",
- title: "What counts as a qualified call.",
- definition: "A call that actually happens, with a buyer from your checklist, in your target market, who shows at least two of these four signs.",
+ title: "A qualified call: the right buyer, a call that happens, and two of these four signs.",
  signals: [
   ["Need", "They have the problem you solve."],
   ["Timing", "They plan to act within about 90 days."],
@@ -175,5 +175,5 @@ export const faq = {
 
 export const closing = {
  title: "Your system. Beside you.",
- cta: "Book a Strategy Call",
+ cta: CTA,
 } as const;

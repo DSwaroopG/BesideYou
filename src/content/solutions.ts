@@ -4,6 +4,7 @@
 // Naming follows the brief's banned list: "Pipeline Intelligence" became "Outbound reporting" and
 // "Lead Qualification" became "Buyer qualification". No AI claims (none in the company docs).
 // Rules: no prices or commercial terms, no em dashes, never call BesideYou an agency, no made-up numbers.
+import { CTA } from "@/content/cta";
 
 export const meta = {
  title: "Solutions: Find Buyers, Book Sales Calls | BesideYou",
@@ -21,46 +22,38 @@ export const intro = {
 // Ids double as deep links from the footer and the homepage (/solutions#booking).
 export const solutions = {
  eyebrow: "What you get",
- title: "Six things, done for you.",
- note: "They work as one, so you get all six together.",
- open: "How it works",
+ title: "Six things, done for you, all working as one.",
  gets: "You get",
  link: "See it step by step",
  items: [
   {
    id: "discovery", icon: "find", name: "Finding buyers",
    outcome: "We find the companies you want, and the people there who decide.",
-   does: "We agree on your ideal buyer with you, then build a list of matching companies and people, with every email address checked.",
    deliverable: "A checked list of buyers",
   },
   {
    id: "qualification", icon: "check", name: "Checking they fit",
    outcome: "You only get calls with buyers you’d actually want.",
-   does: "You sign a one-page buyer checklist: which job titles, which market and which signs count. A call that doesn’t match it doesn’t count.",
    deliverable: "Your buyer checklist",
   },
   {
    id: "outreach", icon: "write", name: "Writing to them",
    outcome: "Short emails that sound like you wrote them yourself.",
-   does: "We look into each buyer and write three short emails. They go out from separate email addresses under your brand’s name, so your main email stays safe.",
    deliverable: "Emails you OK before they go",
   },
   {
    id: "follow-up", icon: "reply", name: "Following up",
    outcome: "Nobody gets forgotten, and every reply gets an answer.",
-   does: "Follow-ups go out on time without anyone having to remember. When someone replies with interest, a real person on our team answers the same working day.",
-   deliverable: "Same-day replies",
+   deliverable: "Fast replies, checked by a person",
   },
   {
    id: "booking", icon: "calendar", name: "Booking the call",
    outcome: "Calls land on your calendar, with a note on who you’re meeting.",
-   does: "Interested buyers pick a time from your booking link. Before each call we send you a short WhatsApp note about the person you’re about to talk to.",
    deliverable: "Calls on your calendar",
   },
   {
    id: "reporting", icon: "report", name: "Monthly report",
    outcome: "One simple report each month on what happened.",
-   does: "Once a month you get a short report: what went out, who replied, and which calls came of it.",
    deliverable: "A monthly report",
   },
  ],
@@ -74,8 +67,7 @@ export const solutions = {
 // them, short, approved before sending).
 export const firstEmail = {
  eyebrow: "Try it",
- title: "See the first email.",
- lead: "Pick who you are, who you sell to and what just changed for them. This is roughly how the first email would open, and why.",
+ title: "Pick a buyer and see the first email.",
  pickers: { firm: "You are", buyer: "You’re writing to", trigger: "What just happened at their company" },
  from: "From", to: "To", subject: "Subject",
  sender: "you@tryyourbrand.com",
@@ -160,5 +152,5 @@ export const keep = {
 
 export const closing = {
  title: "Want to see what yours would look like?",
- cta: "Book a Strategy Call",
+ cta: CTA,
 } as const;

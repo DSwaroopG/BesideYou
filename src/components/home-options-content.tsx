@@ -1,3 +1,4 @@
+import { CTA } from "@/content/cta";
 import Link from "next/link";
 
 const OPTIONS = [
@@ -26,7 +27,7 @@ export function HomeOptionsContent() {
     <dl className="by-opts-facts">{LABELS.map((label, index) => <div key={label}><dt>{label}</dt><dd>{option.facts[index]}</dd></div>)}</dl>
    </li>)}
   </ol>
-  <div className="by-opts-foot"><p>No calls, no base fee.</p><Link className="by-action" href="/contact">Book a call<span aria-hidden="true">→</span></Link></div>
+  <div className="by-opts-foot"><p>No calls, no base fee.</p><Link className="by-action" href="/contact">{CTA}<span aria-hidden="true">→</span></Link></div>
   <span className="by-opts-progress" aria-hidden="true"><i /></span>
  </div></div>;
 }

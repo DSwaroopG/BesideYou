@@ -1,15 +1,16 @@
-// Copy for /contact, the Book a call page (v3.0 brief: "a four-field brief form, not a booking link").
+// Copy for /contact, the "Plan your first calls" page (v3.0 brief: "a four-field brief form, not a booking link").
 // The intro keeps the existing owner voice ("Bring your hard questions", "diligence"). All other
 // lines are drafts pending owner review. Rules: no prices, no em dashes, no made-up numbers.
 // "Within one working day" is the existing site promise for replying to a brief.
+import { CTA } from "@/content/cta";
 
 export const meta = {
- title: "Book a Strategy Call | BesideYou",
- description: "Send a short brief and book a strategy call with BesideYou. Bring your hard questions: it’s you checking us out, not us pitching you.",
+ title: "Plan Your First Calls | BesideYou",
+ description: "Send a short brief and plan your first calls with BesideYou. Bring your hard questions: it’s you checking us out, not us pitching you.",
 } as const;
 
 export const intro = {
- title: "Book a strategy call.",
+ title: "Let’s plan your first calls.",
  lead: "Bring your hard questions. This call is you doing diligence on us, not us pitching you.",
 } as const;
 
@@ -32,7 +33,7 @@ export const form = {
   current_outbound_state: "How do you find new clients today?",
  },
  hint: "A line or two is enough.",
- submit: "Book a Strategy Call",
+ submit: CTA,
  sending: "Sending",
  privacy: "We only use this to reply to you.",
  privacyLink: "Privacy",
@@ -124,7 +125,7 @@ export const guided = {
  back: "Back",
  enter: "or press Enter",
  card: {
-  title: "Your strategy call",
+  title: "Your planning call",
   with: "with BesideYou",
   rows: { who: "Who", today: "Finds clients through", goal: "Wants from the call", email: "Invite goes to" },
   agenda: "What we’ll cover",
@@ -163,7 +164,7 @@ export const guided = {
   steps: [
    ["Brief received", "Just now"],
    ["We reply to set a time", "Within one working day"],
-   ["Your strategy call", "Bring the hard questions"],
+   ["Your planning call", "Bring the hard questions"],
   ],
   play: "While you wait, try the call game",
   how: "See how it works",

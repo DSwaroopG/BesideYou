@@ -4,6 +4,7 @@
 // other lines are drafts pending owner review.
 // Rules: no prices or commercial terms, no em dashes, never call BesideYou an agency, no counters,
 // no made-up numbers, no "Pilot", "Pipeline" or "qualified conversations".
+import { CTA } from "@/content/cta";
 
 export const meta = {
  title: "Why BesideYou: Pay Per Qualified Call | BesideYou",
@@ -78,5 +79,5 @@ export const vision = {
 
 export const closing = {
  title: "Let’s plan your route.",
- cta: "Book a Strategy Call",
+ cta: CTA,
 } as const;

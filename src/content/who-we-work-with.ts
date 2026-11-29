@@ -6,6 +6,7 @@
 // Rules: segments are examples, never the whole audience. Fit criteria in plain words: no team
 // sizes, years or headcounts. No prices or commercial terms, no em dashes, never call BesideYou
 // an agency, no made-up numbers.
+import { CTA } from "@/content/cta";
 
 export const meta = {
  title: "Who We Help: Founder-Led B2B Firms | BesideYou",
@@ -30,8 +31,7 @@ export const intro = {
 // achieved, so they cannot read as testimonials.
 export const examplesHead = {
  eyebrow: "Who they are",
- title: "Four kinds of firm we know well.",
- more: "These are the markets we started in. Other founder-led B2B sellers fit too, as long as the founder still sells.",
+ title: "Four kinds of firm we know well, and others where the founder still sells.",
  hint: "Scroll to meet them",
  stamp: "Qualified",
  people: "For each customer type, a person stands beside the card and points at each row while they explain it.",
@@ -131,13 +131,12 @@ export const notFit = {
 // renders as a plain list with each item marked.
 export const fitCheck = {
  eyebrow: "Fit check",
- title: "Is this for you?",
- lead: "Tap whatever sounds like your business. We’ll tell you straight whether we can help.",
+ title: "Is this for you? Tap what sounds like your business.",
  fitTag: "Good sign",
  noTag: "Not for us",
  meter: "Signs of a fit",
  verdicts: {
-  none: ["Tap what sounds like you.", "Some of these point to a good fit. Some mean we’d be the wrong people. No wrong answers."],
+  none: ["Nothing picked yet.", "Some of these point to a good fit. Some mean we’d be the wrong people. No wrong answers."],
   one: ["Could be a fit.", "One good sign is a start. A short call would tell us both."],
   some: ["Sounds like a good fit.", "That’s most of what we look for. The call is where we look at your market together."],
   all: ["You’re who we built this for.", "Every sign is there. Bring your hard questions to the call."],
@@ -148,5 +147,5 @@ export const fitCheck = {
 
 export const closing = {
  title: "Sounds like you? Let’s talk.",
- cta: "Book a Strategy Call",
+ cta: CTA,
 } as const;

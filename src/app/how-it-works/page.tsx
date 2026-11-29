@@ -14,8 +14,8 @@ export const metadata = pageMetadata(meta.title, meta.description, "/how-it-work
 // .hw-rv marks a scroll-in reveal (ScrollReveal + how.css). --k orders items inside one reveal.
 const order = (k: number) => ({ "--k": k }) as CSSProperties;
 
-function SectionHead({ eyebrow, title, id }: { eyebrow: string; title: string; id: string }) {
- return <div className="by-span5 hw-rv hw-rise"><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
+function SectionHead({ eyebrow, title, id, wide = false }: { eyebrow: string; title: string; id: string; wide?: boolean }) {
+ return <div className={`${wide ? "by-span8" : "by-span5"} hw-rv hw-rise`}><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
 }
 
 export default function HowItWorksPage() {
@@ -36,7 +36,7 @@ export default function HowItWorksPage() {
   </section>
 
   <section className="by-section" aria-labelledby="hw-qual-title">
-   <div className="by-grid"><SectionHead eyebrow={qualified.eyebrow} title={qualified.title} id="hw-qual-title" /><p className="by-span7 by-lead hw-rv hw-rise">{qualified.definition}</p></div>
+   <div className="by-grid"><SectionHead eyebrow={qualified.eyebrow} title={qualified.title} id="hw-qual-title" wide /></div>
    <div className="hw-model hw-rv">
     <div className="hw-model-head"><p>{qualified.caption}</p></div>
     <ol className="hw-signals">{qualified.signals.map(([name, line], k) => <li className="hw-signal" data-lit={k < qualified.lit} style={order(k)} key={name}><h3><i className="hw-sig" data-lit={k < qualified.lit} aria-hidden="true" />{name}</h3><p>{line}</p></li>)}</ol>

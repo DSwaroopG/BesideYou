@@ -12,8 +12,8 @@ import "./solutions.css";
 export const metadata = pageMetadata(meta.title, meta.description, "/solutions", true);
 
 // .sl-rv marks a scroll-in reveal (ScrollReveal + solutions.css).
-function SectionHead({ eyebrow, title, id }: { eyebrow: string; title: string; id: string }) {
- return <div className="by-span5 sl-rv sl-rise"><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
+function SectionHead({ eyebrow, title, id, wide = false }: { eyebrow: string; title: string; id: string; wide?: boolean }) {
+ return <div className={`${wide ? "by-span8" : "by-span5"} sl-rv sl-rise`}><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
 }
 
 export default function SolutionsPage() {
@@ -24,14 +24,14 @@ export default function SolutionsPage() {
 
   {/* The six parts as short cards; the detail opens on tap (components/solution-cards.tsx). */}
   <section className="by-section" aria-labelledby="sl-system-title">
-   <div className="by-grid sl-head"><SectionHead eyebrow={solutions.eyebrow} title={solutions.title} id="sl-system-title" /><p className="by-span7 by-lead sl-rv sl-rise">{solutions.note}</p></div>
+   <div className="by-grid sl-head"><SectionHead eyebrow={solutions.eyebrow} title={solutions.title} id="sl-system-title" wide /></div>
    <SolutionCards />
    <Link className="by-text-link sl-rv sl-rise" href="/how-it-works">{solutions.link}<span aria-hidden="true">↗</span></Link>
   </section>
 
   {/* Try it: the first email for the visitor's own kind of firm and buyer (example only). */}
   <section className="by-section" aria-labelledby="sl-try-title">
-   <div className="by-grid sl-head"><SectionHead eyebrow={firstEmail.eyebrow} title={firstEmail.title} id="sl-try-title" /><p className="by-span7 by-lead sl-rv sl-rise">{firstEmail.lead}</p></div>
+   <div className="by-grid sl-head"><SectionHead eyebrow={firstEmail.eyebrow} title={firstEmail.title} id="sl-try-title" wide /></div>
    <div className="sl-rv sl-rise"><FirstEmail /></div>
   </section>
 

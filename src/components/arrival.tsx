@@ -14,9 +14,6 @@ function mark(hash: string) {
  if (!id) return;
  const target = document.getElementById(id);
  if (!target || target.closest(".ww-examples")) return;
- // A Solutions card opens its detail, so the link lands on the answer, not just the heading.
- const more = target.querySelector<HTMLDetailsElement>("details.sc-more");
- if (more) more.open = true;
  target.removeAttribute("data-arrived");
  void target.offsetWidth; // restart the animation if it is already running
  target.setAttribute("data-arrived", "");

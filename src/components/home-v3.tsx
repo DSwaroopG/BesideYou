@@ -19,7 +19,7 @@ function Head({ eyebrow, title, id, wide = false }: { eyebrow: string; title: st
 // 2. The problem, then the same four things with and without a system.
 export function HomeProblem() {
  return <section className="by-section" aria-labelledby="hm-problem-title">
-  <div className="by-grid hm-head"><Head eyebrow={problem.eyebrow} title={problem.title} id="hm-problem-title" /><p className="by-span7 by-lead hm-rv hm-rise">{problem.lead}</p></div>
+  <div className="by-grid hm-head"><Head eyebrow={problem.eyebrow} title={problem.title} id="hm-problem-title" wide /></div>
   <div className="hm-contrast" role="table" aria-label={`${problem.usual} compared with ${problem.ours}`}>
    <div className="hm-contrast-row hm-contrast-head" role="row"><span role="columnheader">{problem.usual}</span><span role="columnheader" className="hm-ours">{problem.ours}</span></div>
    {problem.rows.map(([usual, ours], k) => <div className="hm-contrast-row hm-rv" role="row" style={order(k)} key={usual}>
@@ -57,7 +57,7 @@ export function HomeWho() {
 // 5. Why BesideYou: try the deal. Four example calls, judged against an example Standard.
 export function HomeWhy() {
  return <section className="by-section" aria-labelledby="hm-why-title">
-  <div className="by-grid hm-head"><Head eyebrow={whyCheck.eyebrow} title={whyCheck.title} id="hm-why-title" /><p className="by-span7 by-lead hm-rv hm-rise">{whyCheck.lead}</p></div>
+  <div className="by-grid hm-head"><Head eyebrow={whyCheck.eyebrow} title={whyCheck.title} id="hm-why-title" wide /></div>
   <HomeWhyCheck />
   <Link className="by-text-link hm-rv hm-rise" href="/why-besideyou">{whyCheck.link}<span aria-hidden="true">↗</span></Link>
  </section>;

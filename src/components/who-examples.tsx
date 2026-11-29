@@ -212,8 +212,7 @@ export function WhoExamples() {
 
  return <section ref={root} className="by-section ww-examples" aria-labelledby="ww-examples-title" data-mode="static" data-scene="off">
   <div className="by-grid ww-examples-head">
-   <div className="by-span5 ww-rv ww-rise"><p className="by-eyebrow">{examplesHead.eyebrow}</p><h2 id="ww-examples-title">{examplesHead.title}</h2></div>
-   <p className="by-span7 by-lead ww-rv ww-rise">{examplesHead.more}</p>
+   <div className="by-span8 ww-rv ww-rise"><p className="by-eyebrow">{examplesHead.eyebrow}</p><h2 id="ww-examples-title">{examplesHead.title}</h2></div>
   </div>
   <p className="by-sr-only">{examplesHead.people}</p>
 

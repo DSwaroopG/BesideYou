@@ -1,10 +1,9 @@
 import type { CSSProperties } from "react";
 import { solutions } from "@/content/solutions";
 
-// The six parts on /solutions as short cards: a small drawing, a plain name and one line. The detail
-// ("how it works" and what you get) sits behind a tap, so the page reads at a glance. Plain
-// <details>, so it works without JavaScript; a deep link (/solutions#booking) opens its card
-// (components/arrival.tsx). Drawings are decorative: ink lines, gold only as a fill.
+// The six parts on /solutions as short cards: a small drawing, a plain name, one line and what the client
+// gets. How each part is done stays off the page (owner's call, 2026-11-29). Drawings are decorative: ink
+// lines, gold only as a fill.
 type Icon = (typeof solutions.items)[number]["icon"];
 
 function Drawing({ icon }: { icon: Icon }) {
@@ -25,13 +24,7 @@ export function SolutionCards() {
    <p className="sc-num"><span>{String(k + 1).padStart(2, "0")}</span></p>
    <h3 className="sc-name">{item.name}</h3>
    <p className="sc-line">{item.outcome}</p>
-   <details className="sc-more">
-    <summary><span>{solutions.open}</span><i aria-hidden="true">+</i></summary>
-    <div className="sc-body">
-     <p>{item.does}</p>
-     <p className="sc-gets"><span>{solutions.gets}:</span> {item.deliverable}</p>
-    </div>
-   </details>
+   <p className="sc-gets"><span>{solutions.gets}</span>{item.deliverable}</p>
   </li>)}
  </ol>;
 }

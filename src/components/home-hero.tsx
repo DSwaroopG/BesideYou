@@ -1,5 +1,6 @@
 "use client";
 
+import { CTA } from "@/content/cta";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeroScene, HERO_BOOKED_EVENT } from "@/components/hero-scene";
@@ -217,6 +218,6 @@ export function HomeHero() {
   <h1 id="hero-title" className="by-hero-title"><span className="by-hero-muted">{words(HERO.muted, 0)}</span>{" "}{words(HERO.rest, HERO.muted.split(" ").length)}</h1>
   <p className="by-hero-sub"><span className="by-sr-only">{HERO.spoken}</span><span aria-hidden="true">We build it for </span><span className="by-hero-roll" aria-hidden="true">{roll.outgoing !== null && <span key={`out-${roll.outgoing}`} className="by-hero-roll-out">{HERO.segments[roll.outgoing]}</span>}<span key={roll.current} onAnimationEnd={() => setRoll(value => ({ current: value.current, outgoing: null }))} className={roll.outgoing === null ? undefined : "by-hero-roll-in"}>{HERO.segments[roll.current]}</span></span></p>
   <HeroScene />
-  <div className="by-hero-cta"><Link className="by-action" href="/contact">Book a Strategy Call<span aria-hidden="true">→</span></Link><p className="by-hero-guarantee"><Link href="/solutions">See what you get</Link></p></div>
+  <div className="by-hero-cta"><Link className="by-action" href="/contact">{CTA}<span aria-hidden="true">→</span></Link><p className="by-hero-guarantee"><Link href="/solutions">See what you get</Link></p></div>
  </section>;
 }
