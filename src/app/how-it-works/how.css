@@ -364,7 +364,7 @@
 /* Row hover (see globals.css "Row hover language"): comparison table, call rules, setup weeks. */
 @media (hover:hover) {
  .hw-compare-row:not(.hw-compare-head):hover::before,.hw-ledger > div:hover::before { background:var(--ink); transition:background-color .3s; }
- .hw-compare-row:not(.hw-compare-head):hover .by-hl,.hw-ledger > div:hover .by-hl,.hw-week:hover .by-hl { background-size:100% .42em; }
+ .hw-compare-row:not(.hw-compare-head):hover .by-hl,.hw-ledger > div:hover .by-hl,.hw-week:hover .by-hl { background-size:100% 2px; }
  .hw-compare-row:not(.hw-compare-head):hover > [role=cell]:not(.hw-ours) { opacity:.6; transition:opacity .3s; }
  .hw-ledger > div:hover dt,.hw-compare-row:not(.hw-compare-head):hover > [role=rowheader] { color:var(--ink); transition:color .3s; }
  .hw-week:hover .hw-week-label { color:var(--ink); transition:color .3s; }

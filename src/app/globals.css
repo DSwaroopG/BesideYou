@@ -616,10 +616,10 @@ img { display:block; max-width:100%; }
 }
 
 /* ---------- Row hover language (2026-11-30) ----------
-   The Home problem rows set it: hovering a row sweeps a gold highlighter under its key words and
+   The Home problem rows set it: hovering a row draws a thin gold line under its key words and
    darkens the row's rule. .by-hl marks the words; each page decides which rows trigger it. Hover
    devices only. Gold is a fill, never text. */
-.by-hl { background-image:linear-gradient(var(--gold),var(--gold)); background-repeat:no-repeat; background-position:0 88%; background-size:0% .42em; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background-size .55s cubic-bezier(.22,1,.36,1); }
+.by-hl { background-image:linear-gradient(var(--gold),var(--gold)); background-repeat:no-repeat; background-position:0 100%; background-size:0% 2px; padding-bottom:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background-size .6s cubic-bezier(.65,0,.35,1); }
 @media (prefers-reduced-motion:reduce) { .by-hl { transition:none; } }
 /* The two links that had no hover of their own. */
 .by-hero-guarantee a { transition:text-decoration-thickness .2s,text-underline-offset .25s cubic-bezier(.22,1,.36,1),color .2s; }

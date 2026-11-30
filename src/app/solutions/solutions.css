@@ -184,6 +184,6 @@
 .sl-provide li > .by-hl { justify-self:start; }
 @media (hover:hover) {
  .sl-provide li:hover { border-top-color:var(--ink); }
- .sl-provide li:hover .by-hl { background-size:100% .42em; }
+ .sl-provide li:hover .by-hl { background-size:100% 2px; }
  .sl-provide li:hover span[aria-hidden] { color:var(--ink); }
 }
