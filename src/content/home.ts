@@ -6,7 +6,7 @@
 // numbers, no "Pilot", "Pipeline" or "qualified conversations"; "B2B lead generation" retired as too generic (2026-11-24): we say "booked sales calls".
 
 export const meta = {
- title: "Pay Per Qualified Call: Booked Sales Calls | BesideYou",
+ title: "BesideYou: Sales Calls With the Right Buyers",
  description: "BesideYou finds your buyers through cold email and books sales calls with them. You keep the system and pay only when a call with the right buyer happens.",
 } as const;
 

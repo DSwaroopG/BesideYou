@@ -3,6 +3,7 @@ import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader, SiteFooter } from "@/components/structure";
 import { PageTransition } from "@/components/page-transition";
 import { Arrival } from "@/components/arrival";
+import { TabAway } from "@/components/tab-away";
 import { SessionEntrance } from "@/components/session-entrance";
 import { SectionRules } from "@/components/section-rules";
 import { OrganizationData, WebsiteData } from "@/components/structured-data";
@@ -25,5 +26,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#F4F2ED" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${instrument.variable} ${plex.variable}`}><body><OrganizationData /><WebsiteData /><SessionEntrance /><SectionRules /><SiteHeader /><main id="main-content" className="by-wrap"><PageTransition>{children}</PageTransition></main><SiteFooter /><Arrival /></body></html>;
+  return <html lang="en" className={`${instrument.variable} ${plex.variable}`}><body><OrganizationData /><WebsiteData /><SessionEntrance /><SectionRules /><SiteHeader /><main id="main-content" className="by-wrap"><PageTransition>{children}</PageTransition></main><SiteFooter /><Arrival /><TabAway /></body></html>;
 }

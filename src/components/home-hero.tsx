@@ -8,7 +8,7 @@ import { HeroScene, HERO_BOOKED_EVENT } from "@/components/hero-scene";
 const HERO = {
  muted: "The system that finds your clients",
  rest: "should belong to you, not to your agency.",
- // LOCKED rotation (brief): four segments, then rest on "founder-led B2B sellers like you." (2026-11-30: the "...and" frame read as broken)
+ // LOCKED rotation (brief): four segments, then "founder-led B2B sellers like you.", looping (2026-11-30)
  segments: ["AI and data teams.", "software studios.", "managed IT providers.", "B2B service firms.", "founder-led B2B sellers like you."],
  spoken: "We build it for AI and data teams, software studios, managed IT providers, B2B service firms and other founder-led B2B sellers.",
  breakpoint: 768, samples: 96, waves: 2.5, phaseSpeed: .72,
@@ -114,12 +114,12 @@ export function HomeHero() {
    rollTimer = window.setTimeout(() => {
     rollTimer = 0;
     const outgoing = current;
-    current = Math.min(current + 1, HERO.segments.length - 1);
+    current = (current + 1) % HERO.segments.length;
     setRoll({ current, outgoing });
     if (widths.current[current] !== undefined) container.style.width = `${widths.current[current]}px`;
-    remaining = HERO.rollInterval;
-    // The last segment is the resting frame: stop rolling there.
-    if (current < HERO.segments.length - 1) scheduleRoll();
+    // Loops for good (owner, 2026-11-30); the closing "like you" line holds a little longer.
+    remaining = current === HERO.segments.length - 1 ? HERO.rollInterval * 2 : HERO.rollInterval;
+    scheduleRoll();
    }, remaining);
   };
   const syncActivity = () => {
