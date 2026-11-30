@@ -28,7 +28,7 @@
 .sl-provide { margin:28px 0 0; padding:0; list-style:none; }
 .sl-provide li { display:grid; grid-template-columns:36px minmax(0,1fr); gap:8px; padding:14px 0; border-top:1px solid var(--rule); font-size:17px; line-height:1.5; color:var(--ink); }
 .sl-provide li:last-child { border-bottom:1px solid var(--rule); }
-.sl-provide span { padding-top:3px; font:400 12px/1.6 var(--font-plex),monospace; color:var(--accent); }
+.sl-provide span[aria-hidden] { padding-top:3px; font:400 12px/1.6 var(--font-plex),monospace; color:var(--accent); }
 
 /* ---------- Closing ---------- */
 .sl-close { align-items:end; }
@@ -177,4 +177,13 @@
  .sl-keep { font-size:16px; }
  .sl-close h2 { font-size:25px; }
  .sl-close .sl-close-line { font-size:16px; }
+}
+
+/* Row hover (see globals.css "Row hover language"): the "Your part" list. */
+.sl-provide li { transition:border-color .3s; }
+.sl-provide li > .by-hl { justify-self:start; }
+@media (hover:hover) {
+ .sl-provide li:hover { border-top-color:var(--ink); }
+ .sl-provide li:hover .by-hl { background-size:100% .42em; }
+ .sl-provide li:hover span[aria-hidden] { color:var(--ink); }
 }

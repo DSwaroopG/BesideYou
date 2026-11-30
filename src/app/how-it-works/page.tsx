@@ -30,7 +30,7 @@ export default function HowItWorksPage() {
   <section className="by-section" aria-labelledby="hw-setup-title">
    <div className="by-grid"><SectionHead eyebrow={setup.eyebrow} title={setup.title} id="hw-setup-title" /></div>
    <ol className="hw-weeks hw-rv">
-    {setup.weeks.map(([label, text], k) => <li className="hw-week" style={order(k)} key={label}><p className="hw-week-label">{label}</p><p>{text}</p></li>)}
+    {setup.weeks.map(([label, text], k) => <li className="hw-week" style={order(k)} key={label}><p className="hw-week-label">{label}</p><p><span className="by-hl">{text}</span></p></li>)}
    </ol>
    <p className="hw-note hw-rv hw-rise">{setup.note}</p>
   </section>
@@ -41,7 +41,7 @@ export default function HowItWorksPage() {
     <div className="hw-model-head"><p>{qualified.caption}</p></div>
     <ol className="hw-signals">{qualified.signals.map(([name, line], k) => <li className="hw-signal" data-lit={k < qualified.lit} style={order(k)} key={name}><h3><i className="hw-sig" data-lit={k < qualified.lit} aria-hidden="true" />{name}</h3><p>{line}</p></li>)}</ol>
    </div>
-   <dl className="hw-ledger">{qualified.rules.map(([label, text]) => <div className="hw-rv" key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+   <dl className="hw-ledger">{qualified.rules.map(([label, text]) => <div className="hw-rv" key={label}><dt>{label}</dt><dd><span className="by-hl">{text}</span></dd></div>)}</dl>
   </section>
 
   <section className="by-section" aria-labelledby="hw-terms-title">
@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
     {terms.compare.rows.map(([topic, usual, ours]) => <div className="hw-compare-row hw-rv" role="row" key={topic}>
      <span role="rowheader">{topic}</span>
      <span role="cell"><span className="hw-cell-label" aria-hidden="true">{terms.compare.usual}</span>{usual}</span>
-     <span role="cell" className="hw-ours"><span className="hw-cell-label" aria-hidden="true">{terms.compare.ours}</span>{ours}</span>
+     <span role="cell" className="hw-ours"><span className="hw-cell-label" aria-hidden="true">{terms.compare.ours}</span><span className="by-hl">{ours}</span></span>
     </div>)}
    </div>
    <Link className="by-text-link hw-motion-link hw-rv hw-rise" href="/why-besideyou">See it in motion<span aria-hidden="true">↗</span></Link>

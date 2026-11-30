@@ -179,3 +179,10 @@
  .of-close h2 { font-size:25px; }
  .of-close .of-close-line { font-size:16px; }
 }
+
+/* Row hover (see globals.css "Row hover language"): each pillar. Thinner mark under the big titles. */
+@media (hover:hover) {
+ .of-pillar:hover::before { background:var(--ink); transition:background-color .3s; }
+ .of-pillar:hover h3 .by-hl { background-size:100% .3em; }
+ .of-pillar:hover .of-pillar-label { color:var(--ink); transition:color .3s; }
+}

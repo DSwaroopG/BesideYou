@@ -30,7 +30,7 @@ export default function WhyPage() {
     {pillars.items.map((item, k) => <li className="of-pillar of-rv" key={item.label}>
      <div className="of-pillar-side"><p className="of-pillar-label"><span>{num(k)}</span>{item.label}</p><PillarArt kind={PILLAR_ART[k]} /></div>
      <div className="of-pillar-body">
-      <h3>{item.title}</h3>
+      <h3><span className="by-hl">{item.title}</span></h3>
       <p>{item.text}</p>
       {"link" in item && <Link className="by-text-link" href={item.link.href}>{item.link.label}<span aria-hidden="true">↗</span></Link>}
      </div>
@@ -38,7 +38,7 @@ export default function WhyPage() {
     <li className="of-pillar of-rv">
      <div className="of-pillar-side"><p className="of-pillar-label"><span>{num(pillars.items.length)}</span>{vision.label}</p><PillarArt kind="vision" /></div>
      <div className="of-pillar-body">
-      <h3>{vision.title}</h3>
+      <h3><span className="by-hl">{vision.title}</span></h3>
       <div className="of-horizons">
        {(["today", "next"] as const).map(key => <div className={`of-horizon of-horizon-${key}`} key={key}>
         <p className="of-horizon-label">{vision[key].label}</p><h4>{vision[key].title}</h4><p>{vision[key].text}</p>

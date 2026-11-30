@@ -51,7 +51,7 @@ export default function SolutionsPage() {
   <section className="by-section by-grid sl-trade" aria-label="Your part and what you keep">
    <div className="sl-half sl-rv sl-rise">
     <p className="by-eyebrow">{provide.eyebrow}</p><h2 style={{ marginTop: 8 }}>{provide.title}</h2>
-    <ol className="sl-provide">{provide.items.map((item, k) => <li key={item}><span aria-hidden="true">{String(k + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
+    <ol className="sl-provide">{provide.items.map((item, k) => <li key={item}><span aria-hidden="true">{String(k + 1).padStart(2, "0")}</span><span className="by-hl">{item}</span></li>)}</ol>
    </div>
    <div className="sl-half sl-rv sl-rise">
     <p className="by-eyebrow">{keep.eyebrow}</p><h2 style={{ marginTop: 8 }}>{keep.title}</h2>
