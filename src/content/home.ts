@@ -17,20 +17,20 @@ export const problem = {
  ours: "With BesideYou",
  rows: [
   ["You send when you have time.", "It sends whether you have time or not."],
-  ["Nobody owns the follow-up.", "Interested replies get an answer the same business day."],
+  ["Nobody owns the follow-up.", "Interested replies get an answer within one business day, usually the same day."],
   ["The list goes stale.", "Every buyer is checked and researched before we write."],
-  ["You pay for effort, whatever comes of it.", "You pay when a qualified call actually happens."],
+  ["You pay for effort, whatever comes of it.", "Your fee follows the calls that land."],
  ],
 } as const;
 
 export const solutionsPreview = {
  eyebrow: "What we do",
  title: "We handle everything from the first list to the booked call.",
- link: "See whatâs included",
+ link: "See what’s included",
 } as const;
 
 export const whoPreview = {
- eyebrow: "Who itâs for",
+ eyebrow: "Who it’s for",
  // LOCKED who-it-is-for line.
  title: "For founder-led teams whose growth still depends on reaching the right buyers, not more of them.",
  more: "And other founder-led B2B sellers.",
@@ -57,15 +57,15 @@ export const whyCheck = {
  calls: [
   {
    who: "CTO", where: "B2B software company",
-   story: "Replied to the second email. Theyâre rebuilding their data setup this quarter and the budget is already approved.",
+   story: "Replied to the second email. They’re rebuilding their data setup this quarter and the budget is already approved.",
    checks: [true, true, true], signals: [true, true, true, true], counts: true,
    why: "Right person, right company, all four signals. This is exactly the call you asked for.",
   },
   {
    who: "Marketing intern", where: "B2B software company",
-   story: "Loved the email and booked a call to hear more. Said up front they canât sign anything.",
+   story: "Loved the email and booked a call to hear more. Said up front they can’t sign anything.",
    checks: [false, true, true], signals: [false, false, false, false], counts: false,
-   why: "Nice chat, wrong person. Your checklist says founders and CTOs, so this oneâs on us.",
+   why: "Nice chat, wrong person. Your checklist says founders and CTOs, so this one’s on us.",
   },
   {
    who: "Founder", where: "Small software agency",
@@ -75,19 +75,19 @@ export const whyCheck = {
   },
   {
    who: "CTO", where: "B2B software company",
-   story: "Booked a slot on your calendar, then didnât turn up.",
+   story: "Booked a slot on your calendar, then didn’t turn up.",
    checks: [true, true, false], signals: [false, false, false, false], counts: false,
-   why: "If they donât show, it doesnât count. Weâll try to rebook it once, and you still donât pay for the miss.",
+   why: "If they don’t show, it doesn’t count. We’ll try to rebook it once, and you still don’t pay for the miss.",
   },
  ],
- choices: { yes: "Iâd pay for this", no: "I wouldnât" },
- verdicts: { yes: "It counts. You pay for this one.", no: "It doesnât count. You donât pay." },
+ choices: { yes: "I’d pay for this", no: "I wouldn’t" },
+ verdicts: { yes: "It counts. You pay for this one.", no: "It doesn’t count. You don’t pay." },
  feedback: { right: "You called it.", wrong: "Our rules say otherwise." },
  next: "Next call",
  finish: "See the month",
  summary: {
-  lead: "calls youâd pay for",
-  line: "The other calls cost you nothing. Thatâs the deal, every month.",
+  lead: "calls you’d pay for",
+  line: "The other calls cost you nothing. That’s the deal, every month.",
   again: "Try again",
   rules: "Read the full rules",
  },

@@ -6,7 +6,7 @@
 // Rules: segments are examples, never the whole audience. Fit criteria in plain words: no team
 // sizes, years or headcounts. No prices or commercial terms, no em dashes, never call BesideYou
 // an agency, no made-up numbers.
-import { CTA } from "@/content/cta";
+import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "Who We Help: Founder-Led B2B Firms | BesideYou",
@@ -146,5 +146,5 @@ export const fitCheck = {
 
 export const closing = {
  title: "Sounds like you? Let’s talk.",
- cta: CTA,
+ cta: CTAS.who,
 } as const;

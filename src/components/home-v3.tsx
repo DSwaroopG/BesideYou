@@ -24,7 +24,7 @@ export function HomeProblem() {
    <div className="hm-contrast-row hm-contrast-head" role="row"><span role="columnheader">{problem.usual}</span><span role="columnheader" className="hm-ours">{problem.ours}</span></div>
    {problem.rows.map(([usual, ours], k) => <div className="hm-contrast-row hm-rv" role="row" style={order(k)} key={usual}>
     <span role="cell" className="hm-usual">{usual}</span>
-    <span role="cell" className="hm-ours">{ours}</span>
+    <span role="cell" className="hm-ours"><span className="hm-hl">{ours}</span></span>
    </div>)}
   </div>
  </section>;

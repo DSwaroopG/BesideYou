@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { BookCallLink } from "@/components/structure";
+import { CTAS } from "@/content/cta";
 
 export function HomeClosing() {
  const root = useRef<HTMLElement>(null);
@@ -40,7 +41,7 @@ export function HomeClosing() {
     <path className="by-close-smile" d="M66 78 C 86 120, 156 120, 176 78" pathLength="1" />
    </svg>
    <h2 id="close-title" className="by-close-title">Your system. Beside you.</h2>
-   <div className="by-close-cta"><BookCallLink /></div>
+   <div className="by-close-cta"><BookCallLink label={CTAS.homeClose} /></div>
   </div>
  </section>;
 }

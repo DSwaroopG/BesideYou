@@ -2,7 +2,7 @@
 // The intro keeps the existing owner voice ("Bring your hard questions", "diligence"). All other
 // lines are drafts pending owner review. Rules: no prices, no em dashes, no made-up numbers.
 // "Within one working day" is the existing site promise for replying to a brief.
-import { CTA } from "@/content/cta";
+import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "Plan Your First Calls | BesideYou",
@@ -32,7 +32,7 @@ export const form = {
   current_outbound_state: "How do you find new clients today?",
  },
  hint: "A line or two is enough.",
- submit: CTA,
+ submit: CTAS.form,
  sending: "Sending",
  privacy: "We only use this to reply to you.",
  privacyLink: "Privacy",

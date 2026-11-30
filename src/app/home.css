@@ -326,3 +326,37 @@
  .hm-summary-count strong { font-size:40px; }
  .hm-summary-line { font-size:15px; }
 }
+
+/* ---------- Hero card, drawn on the page (2026-11-30) ----------
+   No floating white box: the card takes the page's own paper, the site's ink top rule and hairline
+   rows (like the tables further down), and sits on a faded dot grid, the same motif as the Who We
+   Help canvas, so it reads as part of the page rather than a screenshot pasted on it. */
+.hs { isolation:isolate; }
+.hs::before { content:""; position:absolute; inset:-36px -40px -44px; z-index:-1; pointer-events:none; background-image:radial-gradient(var(--rule) 1.1px,transparent 1.2px); background-size:18px 18px; -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent); mask-image:radial-gradient(closest-side,#000 55%,transparent); }
+.hs-card { background:var(--paper); border:0; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--rule); box-shadow:none; }
+.hs-card::after { display:none; }
+.hs-steps { padding-inline:2px; }
+.hs-steps::before,.hs-steps::after { left:6px; }
+.hs-body > * { padding-inline:2px; }
+.hs-steps li i,.hs-check i,.hs-cal { background:var(--paper); }
+.hs-check i::after { border-color:var(--paper); }
+.hs-reply { background:none; }
+@media (max-width:1179px) { .hs { position:relative; } }
+@media (max-width:767px) { .hs::before { inset:-24px -20px -28px; } }
+
+/* ---------- Problem rows: a gold highlighter sweeps under "With BesideYou" (2026-11-30) ----------
+   Hover (or keyboard focus inside the row) on pointer devices; on touch screens it sweeps in once as
+   each row appears. Gold is a fill, never text. */
+.hm-hl { background-image:linear-gradient(var(--gold),var(--gold)); background-repeat:no-repeat; background-position:0 88%; background-size:0% .42em; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background-size .55s cubic-bezier(.22,1,.36,1); }
+.hm-contrast-row:not(.hm-contrast-head) { transition:background-color .3s; }
+.hm-contrast-row:not(.hm-contrast-head)::after { content:""; position:absolute; left:0; top:0; width:100%; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform .55s cubic-bezier(.22,1,.36,1); }
+.hm-contrast-row .hm-usual { transition:color .3s,opacity .3s; }
+@media (hover:hover) {
+ .hm-contrast-row:not(.hm-contrast-head):hover .hm-hl { background-size:100% .42em; }
+ .hm-contrast-row:not(.hm-contrast-head):hover::after { transform:scaleX(1); }
+ .hm-contrast-row:not(.hm-contrast-head):hover .hm-usual { opacity:.6; }
+}
+@media (hover:none) {
+ .hm-contrast-row[data-reveal=in] .hm-hl { background-size:100% .42em; transition-delay:calc(var(--rv,0s) + .7s); }
+}
+@media (prefers-reduced-motion:reduce) { .hm-hl,.hm-contrast-row::after { transition:none; } }

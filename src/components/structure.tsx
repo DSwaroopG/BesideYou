@@ -18,8 +18,8 @@ export function PilotLink() {
 }
 
 // v3.0 visitor action: the brief form on /contact.
-export function BookCallLink() {
-  return <Link className="by-action" href="/contact">{CTA}<span aria-hidden="true">↗</span></Link>;
+export function BookCallLink({ label = CTA }: { label?: string }) {
+  return <Link className="by-action" href="/contact">{label}<span aria-hidden="true">↗</span></Link>;
 }
 
 export function SiteHeader() {

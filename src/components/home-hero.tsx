@@ -1,6 +1,6 @@
 "use client";
 
-import { CTA } from "@/content/cta";
+import { CTAS } from "@/content/cta";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeroScene, HERO_BOOKED_EVENT } from "@/components/hero-scene";
@@ -8,8 +8,8 @@ import { HeroScene, HERO_BOOKED_EVENT } from "@/components/hero-scene";
 const HERO = {
  muted: "The system that finds your clients",
  rest: "should belong to you, not to your agency.",
- // LOCKED rotation (brief): four segments, then rest on "and other founder-led B2B sellers."
- segments: ["AI and data teams.", "software studios.", "managed IT providers.", "B2B service firms.", "…and other founder-led B2B sellers."],
+ // LOCKED rotation (brief): four segments, then rest on "founder-led B2B sellers like you." (2026-11-30: the "...and" frame read as broken)
+ segments: ["AI and data teams.", "software studios.", "managed IT providers.", "B2B service firms.", "founder-led B2B sellers like you."],
  spoken: "We build it for AI and data teams, software studios, managed IT providers, B2B service firms and other founder-led B2B sellers.",
  breakpoint: 768, samples: 96, waves: 2.5, phaseSpeed: .72,
  desktop: { bottom: 64, amplitude: 18 }, mobile: { bottom: 52, amplitude: 12 },
@@ -218,6 +218,6 @@ export function HomeHero() {
   <h1 id="hero-title" className="by-hero-title"><span className="by-hero-muted">{words(HERO.muted, 0)}</span>{" "}{words(HERO.rest, HERO.muted.split(" ").length)}</h1>
   <p className="by-hero-sub"><span className="by-sr-only">{HERO.spoken}</span><span aria-hidden="true">We build it for </span><span className="by-hero-roll" aria-hidden="true">{roll.outgoing !== null && <span key={`out-${roll.outgoing}`} className="by-hero-roll-out">{HERO.segments[roll.outgoing]}</span>}<span key={roll.current} onAnimationEnd={() => setRoll(value => ({ current: value.current, outgoing: null }))} className={roll.outgoing === null ? undefined : "by-hero-roll-in"}>{HERO.segments[roll.current]}</span></span></p>
   <HeroScene />
-  <div className="by-hero-cta"><Link className="by-action" href="/contact">{CTA}<span aria-hidden="true">→</span></Link><p className="by-hero-guarantee"><Link href="/solutions">See what you get</Link></p></div>
+  <div className="by-hero-cta"><Link className="by-action" href="/contact">{CTAS.hero}<span aria-hidden="true">→</span></Link><p className="by-hero-guarantee"><Link href="/solutions">See what you get</Link></p></div>
  </section>;
 }

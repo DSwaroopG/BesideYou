@@ -1,4 +1,4 @@
-import { CTA_TEXT } from "@/content/cta";
+import { CTAS } from "@/content/cta";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
@@ -14,7 +14,7 @@ const places = [
  { href: "/how-it-works", label: "How it works", line: "What happens after you say yes." },
  { href: "/who-we-help", label: "Who we help", line: "Four kinds of firm we know well." },
  { href: "/why-besideyou", label: "Why BesideYou", line: "Why we only get paid when a call lands." },
- { href: "/contact", label: CTA_TEXT, line: "Bring your hard questions." },
+ { href: "/contact", label: CTAS.lost, line: "Bring your hard questions." },
 ] as const;
 
 export default function NotFound() {

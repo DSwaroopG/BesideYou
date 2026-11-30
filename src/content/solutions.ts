@@ -4,7 +4,7 @@
 // Naming follows the brief's banned list: "Pipeline Intelligence" became "Outbound reporting" and
 // "Lead Qualification" became "Buyer qualification". No AI claims (none in the company docs).
 // Rules: no prices or commercial terms, no em dashes, never call BesideYou an agency, no made-up numbers.
-import { CTA } from "@/content/cta";
+import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "Solutions: Find Buyers, Book Sales Calls | BesideYou",
@@ -149,5 +149,5 @@ export const keep = {
 
 export const closing = {
  title: "Want to see what yours would look like?",
- cta: CTA,
+ cta: CTAS.solutions,
 } as const;
