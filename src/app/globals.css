@@ -627,3 +627,57 @@ img { display:block; max-width:100%; }
 .by-foot-mark img { transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
 .by-foot-mark:hover img,.by-foot-mark:focus-visible img { transform:rotate(-8deg) scale(1.08); }
 @media (prefers-reduced-motion:reduce) { .by-foot-mark img { transition:none; } }
+
+/* ---------- Legal pages: /privacy, later /terms (components/legal-page.tsx, 2026-12-02) ----------
+   Long-form reading: a contents list that stays in view on wide screens, numbered sections, a
+   comfortable measure. [Bracketed] facts still to fill in are highlighted (gold fill only). */
+.lg { padding:72px 0 120px; }
+.lg-head { max-width:760px; }
+.lg-head h1 { margin-top:10px; }
+.lg-updated { margin-top:14px; font:400 12px/1.6 var(--font-plex),monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-45); }
+.lg-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:40px; margin-top:56px; }
+.lg-toc { border-top:1.5px solid var(--ink); padding-top:16px; }
+.lg-toc-label { font:400 12px/1.6 var(--font-plex),monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-45); }
+.lg-toc ol { margin:10px 0 0; padding:0; list-style:none; columns:2; column-gap:24px; }
+.lg-toc li { break-inside:avoid; }
+.lg-toc a { display:flex; gap:10px; padding:6px 0; font-size:15px; line-height:1.4; color:var(--ink-70); text-decoration:none; transition:color .2s,transform .3s cubic-bezier(.22,1,.36,1); }
+.lg-toc a span { flex:none; width:22px; font:400 12px/1.9 var(--font-plex),monospace; color:var(--accent); }
+.lg-toc a:hover,.lg-toc a:focus-visible { color:var(--ink); transform:translateX(4px); }
+.lg-body { max-width:720px; }
+.lg-summary { padding:22px 26px 24px; background:var(--card); border:1px solid var(--rule); border-top:1.5px solid var(--ink); }
+.lg-summary h2 { display:flex; align-items:center; gap:10px; font-size:20px; }
+.lg-summary h2::before { content:""; flex:none; width:8px; height:8px; background:var(--gold); }
+.lg-summary ul { margin:12px 0 0; padding-left:20px; list-style:disc; }
+.lg-summary li::marker { color:var(--accent); }
+.lg-summary li { margin-top:6px; font-size:16px; line-height:1.6; color:var(--ink); }
+.lg-section { padding-top:44px; scroll-margin-top:110px; }
+.lg-section h2 { display:flex; align-items:baseline; gap:14px; padding-top:18px; border-top:1px solid var(--rule); font-size:clamp(22px,2.2vw,28px); }
+.lg-section h2 span { font:400 12px/1 var(--font-plex),monospace; letter-spacing:.08em; color:var(--accent); }
+.lg-section p,.lg-section li { font-size:17px; line-height:1.7; color:var(--ink-70); }
+.lg-section p { margin-top:14px; }
+.lg-section strong { font-weight:500; color:var(--ink); }
+.lg-section ul { margin:12px 0 0; padding-left:20px; list-style:disc; }
+.lg-section li + li { margin-top:6px; }
+.lg-section li::marker { color:var(--accent); }
+.lg-body a { color:var(--accent); text-underline-offset:3px; }
+.lg-section[data-arrived] h2 { color:var(--accent); transition:color .4s; }
+.lg-todo { padding:0 3px; background:color-mix(in srgb,var(--gold) 38%,transparent); color:var(--ink); border-radius:2px; }
+.lg-contact { margin-top:48px; padding-top:18px; border-top:1.5px solid var(--ink); font-size:16px; color:var(--ink); }
+@media (min-width:1024px) {
+ .lg-layout { grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; }
+ .lg-toc { grid-column:1 / span 3; position:sticky; top:120px; align-self:start; }
+ .lg-toc ol { columns:1; }
+ .lg-body { grid-column:5 / span 8; }
+}
+@media (max-width:767px) {
+ .lg { padding:40px 0 72px; }
+ .lg-layout { margin-top:32px; gap:28px; }
+ .lg-toc ol { columns:2; column-gap:16px; }
+ .lg-toc a { padding:4px 0; font-size:13.5px; }
+ .lg-toc a span { width:20px; }
+ .lg-summary { padding:18px 18px 20px; }
+ .lg-summary li { font-size:15px; }
+ .lg-section { padding-top:32px; }
+ .lg-section h2 { font-size:20px; }
+ .lg-section p,.lg-section li { font-size:15px; line-height:1.65; }
+}
