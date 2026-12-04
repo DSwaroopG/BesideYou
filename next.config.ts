@@ -16,11 +16,12 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+      // Umami analytics: the script from cloud.umami.is, and the visits it sends (lib/analytics.ts).
+      `script-src 'self' 'unsafe-inline' https://cloud.umami.is${isDev ? " 'unsafe-eval'" : ''}`,
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self'",
       "img-src 'self' data: blob:",
-      "connect-src 'self'",
+      "connect-src 'self' https://cloud.umami.is https://*.umami.is https://*.umami.dev",
       "frame-ancestors 'none'",
     ].join('; '),
   },
@@ -45,6 +46,12 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      // Keep the vercel.app copies (staging, previews) out of search; only besideyou.io is indexed.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?<sub>.*)\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
     ];
   },

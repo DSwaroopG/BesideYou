@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader, SiteFooter } from "@/components/structure";
 import { PageTransition } from "@/components/page-transition";
@@ -19,12 +20,16 @@ const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], 
 export const metadata: Metadata = {
  metadataBase: new URL("https://besideyou.io"),
  title: "BesideYou",
- description: "BesideYou finds your buyers through cold email and books sales calls with them. You pay only when a call with the right buyer happens.",
+ description: "BesideYou books sales calls with your buyers through cold email. You keep the system. From month two: no qualified calls, no base fee.",
  applicationName: "BesideYou",
  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 export const viewport: Viewport = { themeColor: "#F4F2ED" };
 
+// Umami analytics (lib/analytics.ts). Set NEXT_PUBLIC_UMAMI_WEBSITE_ID in Vercel (Production) to the
+// Website ID from cloud.umami.is; without it no script loads. data-domains: only besideyou.io counts.
+const umamiId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${instrument.variable} ${plex.variable}`}><body><OrganizationData /><WebsiteData /><SessionEntrance /><SectionRules /><SiteHeader /><main id="main-content" className="by-wrap"><PageTransition>{children}</PageTransition></main><SiteFooter /><Arrival /><TabAway /></body></html>;
+  return <html lang="en" className={`${instrument.variable} ${plex.variable}`}><body><OrganizationData /><WebsiteData /><SessionEntrance /><SectionRules /><SiteHeader /><main id="main-content" className="by-wrap"><PageTransition>{children}</PageTransition></main><SiteFooter /><Arrival /><TabAway />{umamiId && <Script src="https://cloud.umami.is/script.js" data-website-id={umamiId} data-domains="besideyou.io" strategy="afterInteractive" />}</body></html>;
 }

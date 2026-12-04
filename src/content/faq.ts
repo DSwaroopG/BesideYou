@@ -13,7 +13,7 @@ export const faq = {
   },
   {
    question: "Is this an agency or an AI software platform?",
-   answer: "Neither, really. We build a system that finds your buyers and run it for you, using AI and data, with people checking the work. The system stays yours, and you only pay when a call with the right buyer actually happens.",
+   answer: "Neither, really. We build a system that finds your buyers and run it for you, using AI and data, with people checking the work. The system stays yours. You pay a setup fee, a monthly base and a fee for each qualified call, and from month two, a month with no qualified calls costs no base fee.",
   },
   {
    question: "Do we need an existing sales team?",
@@ -29,7 +29,7 @@ export const faq = {
   },
   {
    question: "Do you guarantee qualified calls?",
-   answer: "We don’t promise a number of calls. Instead, you pay only when a qualified call actually happens. What counts is written into the buyer checklist you sign.",
+   answer: "We don’t promise a number of calls. Instead, you pay a fee for each qualified call, and from month two, a month with none costs no base fee and you can leave that day. What counts is written into the buyer checklist you sign.",
   },
   {
    question: "What if a call isn’t with the right buyer?",

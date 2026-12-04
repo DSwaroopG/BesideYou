@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEven
 import { HONEYPOT_KEY, MAX_LENGTH, validateBooking, type BookingError, type BookingKey } from "@/lib/booking";
 import { form as plainCopy, guided as copy, next } from "@/content/contact";
 import { ContactForm } from "@/components/contact-form";
+import { track } from "@/lib/analytics";
 
 // /contact. Server HTML (and no-JS, and a failed native submit) is the plain four-field form.
 // After hydration it becomes a guided brief: one question at a time, a progress route, and a live
@@ -63,6 +64,12 @@ function GuidedBrief() {
  // "Asha, Founder at Northwind": whatever parts are filled in so far.
  const lead = [name.trim(), roleValue].filter(Boolean).join(", ");
  const who = company.trim() ? (lead ? `${lead} at ${company.trim()}` : company.trim()) : lead;
+ // Anything answered yet? The tab title reads this (components/tab-away.tsx).
+ const started = status !== "success" && !!(name.trim() || company.trim() || role || today.length || todayNote.trim() || goal.length || goalNote.trim() || email.trim());
+
+ // Analytics funnel (lib/analytics.ts): started, each step reached, sent.
+ useEffect(() => { if (name.trim() || company.trim()) track("brief_started", { once: true }); }, [name, company]);
+ useEffect(() => { if (step >= 1 && step <= 3) track(`brief_step_${step + 1}`, { once: true }); }, [step]);
 
  // The agenda rewrites itself from the answers.
  const agenda = useMemo(() => {
@@ -121,7 +128,7 @@ function GuidedBrief() {
     signal: AbortSignal.timeout(20_000),
    });
    const body = await response.json().catch(() => ({}));
-   if (response.ok && body.ok) { setStatus("success"); return; }
+   if (response.ok && body.ok) { setStatus("success"); track("brief_sent"); return; }
    if (response.status === 429) { setStatus("limited"); return; }
    const fields = (body.fields ?? {}) as Partial<Record<BookingKey, BookingError>>;
    const keys = Object.keys(fields) as BookingKey[];
@@ -172,7 +179,7 @@ function GuidedBrief() {
 
   {flown ? <Done name={firstName} doneRef={doneRef} agenda={agenda} /> : <div className="by-grid ct-stage-grid">
    <div className="by-span7 ct-flow-col">
-    <form className="ct-flow" noValidate onSubmit={submit} aria-busy={status === "sending"}>
+    <form className="ct-flow" noValidate onSubmit={submit} data-started={started || undefined} aria-busy={status === "sending"}>
      <div className="ct-step" key={step} data-dir={dir} ref={stepRef}>
       <p className="ct-step-num"><span>{String(step + 1).padStart(2, "0")}</span> · {copy.rail[step]}</p>
 

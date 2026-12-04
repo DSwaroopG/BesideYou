@@ -43,6 +43,8 @@ img { display:block; max-width:100%; }
  .by-intro { padding-bottom:80px; align-items:end; row-gap:24px; }
  .by-intro-title { grid-column:span 8; text-wrap:balance; }
  .by-intro .by-intro-lead { grid-column:9 / span 4; font-size:18px; line-height:1.6; color:var(--ink-70); padding-bottom:.35em; }
+ .by-intro .by-intro-lead.by-intro-below { grid-column:1 / span 7; padding-bottom:0; }
+ .by-intro:has(.by-intro-below) { align-items:start; }
 }
 @media (prefers-reduced-motion:no-preference) {
  .by-intro-word > span { animation:by-intro-word 820ms cubic-bezier(.2,.7,.1,1) both; animation-delay:calc(80ms + var(--i) * 32ms); }

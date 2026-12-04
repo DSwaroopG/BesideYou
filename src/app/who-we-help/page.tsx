@@ -33,7 +33,7 @@ export default function WhoWeHelpPage() {
 
   <section className="by-section by-grid ww-close" aria-labelledby="ww-close-title">
    <div className="by-span8 ww-rv ww-rise"><h2 id="ww-close-title">{closing.title}</h2></div>
-   <Link className="by-action by-span4 ww-rv ww-rise" href="/contact">{closing.cta}<span aria-hidden="true">↗</span></Link>
+   <Link className="by-action by-span4 ww-rv ww-rise" href="/contact" data-umami-event="cta_whowehelp">{closing.cta}<span aria-hidden="true">↗</span></Link>
   </section>
  </>;
 }

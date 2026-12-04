@@ -2,18 +2,19 @@
 // offer URL redirect here). Trust comes from the model, not proof: the brief rules out
 // testimonials, team sections and made-up numbers. Lines marked LOCKED must not be reworded; all
 // other lines are drafts pending owner review.
-// Rules: no prices or commercial terms, no em dashes, never call BesideYou an agency, no counters,
+// Rules: no prices (the fee structure in words is fine: setup, monthly base, per call; Subham 2026-12-04), no em dashes, never call BesideYou an agency, no counters,
 // no made-up numbers, no "Pilot", "Pipeline" or "qualified conversations".
 import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "Why BesideYou: Pay Per Qualified Call | BesideYou",
- description: "Why founder-led B2B firms choose BesideYou: you keep the system, you decide which calls count, and we only get paid when a qualified call actually happens.",
+ description: "Why founder-led B2B firms choose BesideYou: you keep the system, you decide which calls count, and from month two, no qualified calls means no base fee.",
 } as const;
 
 export const intro = {
  label: "Why BesideYou",
- title: "Your fee follows the calls that land.",
+ title: "No calls, no base fee.",
+ lead: "From your second month, a month with no qualified calls costs you no base fee, and you can leave that day.",
 } as const;
 
 // Four beats of the pinned flight scene. `at` is where each beat starts on the scroll track (0 to 1).
@@ -23,7 +24,7 @@ export const flight = {
  beats: [
   { at: 0, title: "Most firms bill you monthly.", line: "Like a plane circling: the bill keeps running, calls or not." },
   { at: .22, title: "Pay Per Qualified Call.", line: "One straight route to a call on your calendar." }, // LOCKED offer name in the title.
-  { at: .48, title: "We get paid when we land.", line: "Landing means a real call with the right buyer." },
+  { at: .48, title: "When we don’t land, you don’t pay the base.", line: "Landing means a real call with the right buyer." },
  ],
 } as const;
 
@@ -48,12 +49,12 @@ export const pillars = {
   {
    label: "Our execution",
    title: "AI does the legwork, and people check it.",
-   text: "Software and AI take care of the repetitive parts. People take care of the judgement: you approve every email before it goes out, and someone on our team answers every interested reply the same business day. It all goes out from separate email addresses under your brand’s name, never your main one.",
+   text: "Software and AI take care of the repetitive parts. People take care of the judgement: you approve every email before it goes out, and someone on our team answers every interested reply within one business day. It all goes out from separate email addresses under your brand’s name, never your main one.",
   },
   {
    label: "Our accountability",
    title: "We’re paid for results you can count.",
-   text: "We get paid when a call with the right buyer actually happens, and the checklist you signed decides what counts, not us.",
+   text: "Every call we bill has to match the checklist you signed, and that checklist decides what counts, not us.",
    link: { label: "What counts as a qualified call", href: "/how-it-works#hw-qual-title" },
   },
  ],

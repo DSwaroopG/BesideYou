@@ -26,7 +26,7 @@ export const terms = {
    title: "About these terms",
    body: [
     "These terms apply when you use besideyou.io (“the site”) or send us a brief through it. By using the site you agree to them. If you do not agree, please do not use the site.",
-    "The site is run by BesideYou ([legal entity name]), based in Bhubaneswar, Odisha, India ([registered address]). “We” and “us” mean BesideYou.",
+    "The site is run by BesideYou, a partnership firm based in Bhubaneswar, Odisha, India. “We” and “us” mean BesideYou.",
    ],
   },
   {
@@ -94,7 +94,7 @@ export const terms = {
    id: "liability",
    title: "Limits on our responsibility",
    body: [
-    "As far as the law allows, we are not liable for any indirect or consequential loss, or for lost profits, revenue or opportunities, arising from your use of the site. [Our total liability for anything arising from the site is limited to INR 10,000.]",
+    "As far as the law allows, we are not liable for any indirect or consequential loss, or for lost profits, revenue or opportunities, arising from your use of the site.",
     "Nothing in these terms limits liability that cannot be limited by law. Our responsibility for the service itself is set by your signed agreement, not by these terms.",
    ],
   },
@@ -102,7 +102,7 @@ export const terms = {
    id: "law",
    title: "Which law applies",
    body: [
-    "These terms are governed by the laws of India. Any dispute about them goes to the courts at [Bhubaneswar, Odisha], unless the law where you live gives you the right to bring it elsewhere.",
+    "These terms are governed by the laws of India. Any dispute about them goes to the courts at Bhubaneswar, Odisha, unless the law where you live gives you the right to bring it elsewhere.",
    ],
   },
   {

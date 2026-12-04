@@ -1,7 +1,7 @@
 // Copy for /contact, the "Plan your first calls" page (v3.0 brief: "a four-field brief form, not a booking link").
 // The intro keeps the existing owner voice ("Bring your hard questions", "diligence"). All other
 // lines are drafts pending owner review. Rules: no prices, no em dashes, no made-up numbers.
-// "Within one working day" is the existing site promise for replying to a brief.
+// "Within one business day" is the existing site promise for replying to a brief.
 import { CTAS } from "@/content/cta";
 
 export const meta = {
@@ -17,7 +17,7 @@ export const next = {
  label: "What happens next",
  steps: [
   "We read your brief.",
-  "We reply within one working day to set a time.",
+  "We reply within one business day to set a time.",
   "On the call, we look at your buyers, your market and the numbers.",
  ],
  emailLabel: "Prefer email?",
@@ -50,8 +50,8 @@ export const form = {
 // /contact/sent: shown after a brief is sent without JavaScript.
 export const sent = {
  metaTitle: "Brief received | BesideYou",
- title: "Got it. We’ll reply within one working day.",
- lead: "We’ll reply within one working day to set a time.",
+ title: "Got it. We’ll reply within one business day.",
+ lead: "We’ll reply within one business day to set a time.",
  link: "While you wait, see how it works",
 } as const;
 
@@ -130,7 +130,7 @@ export const guided = {
   agenda: "What we’ll cover",
   you: "Your time",
   us: "Bhubaneswar",
-  reply: "We reply within one working day.",
+  reply: "We reply within one business day.",
  },
  agenda: {
   first: "How {company} wins clients today",
@@ -159,10 +159,10 @@ export const guided = {
   eyebrow: "Brief sent",
   stamp: "Received",
   title: "It’s with us, {name}.",
-  lead: "We’ll read it properly and reply within one working day to set a time.",
+  lead: "We’ll read it properly and reply within one business day to set a time.",
   steps: [
    ["Brief received", "Just now"],
-   ["We reply to set a time", "Within one working day"],
+   ["We reply to set a time", "Within one business day"],
    ["Your planning call", "Bring the hard questions"],
   ],
   play: "While you wait, try the call game",

@@ -6,5 +6,5 @@ export const size = shareSize;
 export const contentType = shareType;
 
 export default function Image() {
- return shareImage({ label: "Contact", title: "Let’s plan your first calls.", line: "Bring your hard questions. We reply within one working day." });
+ return shareImage({ label: "Contact", title: "Let’s plan your first calls.", line: "Bring your hard questions. We reply within one business day." });
 }

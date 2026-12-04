@@ -6,7 +6,7 @@ import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "How It Works: Cold Email, Pay Per Qualified Call | BesideYou",
- description: "How BesideYou works, step by step: we find your buyers through cold email, you keep the system, and you pay only when a qualified call actually happens.",
+ description: "How BesideYou works, step by step: we find your buyers through cold email, you keep the system, and from month two, no qualified calls means no base fee.",
 } as const;
 
 export const intro = {
@@ -47,9 +47,9 @@ export const stages = [
  {
   number: "04", name: "Reply",
   title: "We handle the replies.",
-  body: "Follow-ups go out on time and every reply gets sorted as it comes in. If a buyer is interested, a real person on our team answers the same working day.",
+  body: "Follow-ups go out on time and every reply gets sorted as it comes in. If a buyer is interested, a real person on our team answers within one business day.",
   fromYou: "Nothing. Your inbox stays quiet.",
-  fromUs: "Follow-ups, sorting and same-day answers.",
+  fromUs: "Follow-ups, sorting and replies within one business day.",
  },
  {
   number: "05", name: "Call",
@@ -94,7 +94,7 @@ export const vignettes = {
    { text: "“Please take me off your list.”", tag: "removed" },
   ],
   interested: { text: "“Interested. Can we talk next week?”", tag: "interested" },
-  person: "a person replies · same business day",
+  person: "a person replies · within one business day",
  },
  handoff: {
   heading: "your calendar",
@@ -114,7 +114,7 @@ export const setup = {
   ["Week 2", "Your list built. Your emails written, and you OK them."],
   ["Week 3", "The first emails go out."],
  ],
- note: "Before anything goes out, we check that your market has enough verified buyers in it. If it doesn’t, we’ll tell you straight and stop there.",
+ note: "Before anything goes out, we check that your market has enough verified buyers in it. If it doesn’t, we’ll tell you straight, stop there and refund the setup fee you paid.",
 } as const;
 
 export const qualified = {
@@ -146,9 +146,9 @@ export const terms = {
   usual: "The usual monthly fee",
   ours: "BesideYou",
   rows: [
-   ["You pay for", "Time and effort: emails sent, hours worked.", "Calls with the right buyer that actually happen."],
+   ["You pay for", "Time and effort: emails sent, hours worked.", "A setup, a monthly base, and each qualified call. From month two: no qualified calls, no base fee."],
    ["Who keeps the system", "They do. It leaves when they do.", "You do, during the work and after it."],
-   ["How the price is set", "The same fee every month, whatever happens.", "Set per call to fit your deal size and market. We agree it on the call."],
+   ["How the price is set", "The same fee every month, whatever happens.", "Setup, monthly base and per-call fee, set to fit your deal size and market. Agreed on the call."],
   ],
  },
 } as const;

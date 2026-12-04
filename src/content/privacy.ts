@@ -15,9 +15,9 @@ export const privacy = {
   description: "What BesideYou collects, why, who we share it with, how long we keep it, and how to ask us to change or delete it.",
  },
  title: "Privacy Policy",
- updated: "2 December 2026",
+ updated: "4 December 2026",
  summary: [
-  "This website sets no cookies and runs no analytics or ad trackers.",
+  "This website sets no cookies and runs no ad trackers. We count visits with Umami, which works without cookies and does not identify you.",
   "If you send us a brief, we use it to reply to you and plan your call. Nothing else.",
   "If we emailed you for one of our clients, you can tell us to stop at any time and we will.",
   "We never sell personal data.",
@@ -28,7 +28,7 @@ export const privacy = {
    id: "who-we-are",
    title: "Who we are",
    body: [
-    "BesideYou ([legal entity name]) runs this website and the service it describes. We are based in Bhubaneswar, Odisha, India ([registered address]).",
+    "BesideYou, a partnership firm based in Bhubaneswar, Odisha, India, runs this website and the service it describes.",
     "In this policy, “we” and “us” mean BesideYou. You can reach us about anything here at hello@besideyou.io.",
    ],
   },
@@ -49,9 +49,9 @@ export const privacy = {
    id: "what-we-collect",
    title: "What we collect",
    body: [
-    "**When you visit the website.** The site sets no cookies, stores nothing in your browser and runs no analytics, advertising or tracking tools. Fonts and images load from our own site, not from other companies. Our hosting provider keeps standard server logs (your IP address, browser type, the page you asked for and the time) to keep the site running and secure.",
+    "**When you visit the website.** The site sets no cookies and runs no advertising or tracking tools. We use Umami, a privacy-friendly analytics tool, to count visits, the pages viewed, the site you came from and how far people get through the brief form. It does not use cookies and does not identify you. Fonts and images load from our own site, not from other companies. Our hosting provider keeps standard server logs (your IP address, browser type, the page you asked for and the time) to keep the site running and secure.",
     "**When you send us a brief.** We collect your name, company, role, work email, how you find clients today and what you want from the call. Your IP address is held in memory for up to 15 minutes to block repeated spam submissions, then dropped. It is not saved with your brief. A hidden field catches spam bots; anything typed into it is thrown away.",
-    "**When we email you for a client.** We use business contact details: your name, job title, company, work email address and facts about your company, such as hiring news or recent announcements. These come from public sources (company websites, public profiles, news) and from business data providers ([names of data providers]). If you reply, we keep your reply.",
+    "**When we email you for a client.** We use business contact details: your name, job title, company, work email address and facts about your company, such as hiring news or recent announcements. These come from public sources (company websites, public profiles, news) and from business data providers such as Apollo. If you reply, we keep your reply.",
     "**When you are our client.** We keep your contact and billing details, the buyer checklist you sign, the emails you approve, and our messages with you.",
    ],
   },
@@ -62,6 +62,7 @@ export const privacy = {
     { list: [
      "Briefs: to reply to you, set a time and prepare for the call. We do not add you to a mailing list.",
      "Prospects: to send a short series of emails about a client’s service that fits your role, to handle your reply, and to book a call if you ask for one.",
+     "An AI tool helps us sort replies by type, for example interested, not now or unsubscribe. A person on our team handles every interested reply.",
      "Clients: to deliver the service, report on it and bill for it.",
      "Website logs: to keep the site working and protect it from abuse.",
     ] },
@@ -84,8 +85,8 @@ export const privacy = {
    title: "If we emailed you",
    body: [
     "We send emails for our clients from email addresses set up under each client’s brand. Each email says who it is from and how to stop hearing from us.",
-    "To stop: reply “no thanks” or “unsubscribe”, or write to hello@besideyou.io. We stop emailing you for that client right away and [confirm: add your address to a list so no client we work for emails you again].",
-    "To find out what we hold about you, or to have it deleted, write to hello@besideyou.io. We answer within [30] days.",
+    "To stop: reply “no thanks” or “unsubscribe”, or write to hello@besideyou.io. We stop emailing you for that client right away and add your email address to our do-not-email list, so no client we work for emails you again.",
+    "To find out what we hold about you, or to have it deleted, write to hello@besideyou.io. We answer within 30 days.",
    ],
   },
   {
@@ -95,7 +96,7 @@ export const privacy = {
     "We never sell personal data or share it for advertising. We share it only with:",
     { list: [
      "the client we are emailing for, when you reply with interest or book a call with them;",
-     "service providers who run parts of our work for us: website hosting (Vercel), our workflow and spreadsheet tools ([e.g. n8n, Google Workspace]), our email sending tools ([names]), data providers ([names]) and messaging (WhatsApp, for call briefs sent to our clients). They may use the data only to provide their service to us;",
+     "service providers who run parts of our work for us: website hosting (Vercel), website analytics (Umami), our workflow, email and team tools (n8n, Google Workspace, Slack), our email sending and checking tools (Smartlead, Reoon), our contact data provider (Apollo), our booking tool (cal.com), an AI tool that helps sort replies (Claude, by Anthropic) and messaging (WhatsApp, for call briefs sent to our clients). They may use the data only to provide their service to us;",
      "authorities, when the law requires it.",
     ] },
    ],
@@ -112,10 +113,10 @@ export const privacy = {
    title: "How long we keep it",
    body: [
     { list: [
-     "Briefs: [12 months] after our last conversation, unless you become a client.",
-     "Prospect details: for as long as the client’s campaign runs, then [6 months], unless you ask us to delete them sooner. If you asked us to stop, we keep only your email address, so we can make sure you are not contacted again.",
+     "Briefs: 12 months after our last conversation, unless you become a client.",
+     "Prospect details: for as long as the client’s campaign runs, then 6 months, unless you ask us to delete them sooner. If you asked us to stop, we keep only your email address, so we can make sure you are not contacted again.",
      "Client records: for the length of our work together and as long as tax and accounting laws require after it.",
-     "Website logs: as long as our hosting provider keeps them, usually [a few weeks].",
+     "Website logs: for the short period our hosting provider keeps them.",
     ] },
    ],
   },
@@ -131,14 +132,14 @@ export const privacy = {
      "stop using it, or stop emailing you;",
      "send it to you in a format you can reuse.",
     ] },
-    "Write to hello@besideyou.io and we will answer within [30] days. We may ask you to confirm who you are first. If you are unhappy with our answer, you can complain to your data protection authority: in India the Data Protection Board of India, in the UK the Information Commissioner’s Office, in the EU the authority in your country.",
+    "Write to hello@besideyou.io and we will answer within 30 days. We may ask you to confirm who you are first. If you are unhappy with our answer, you can complain to your data protection authority: in India the Data Protection Board of India, in the UK the Information Commissioner’s Office, in the EU the authority in your country.",
    ],
   },
   {
    id: "grievance",
    title: "Grievance officer",
    body: [
-    "For any complaint about how we handle personal data, contact our grievance officer, [name], at [grievance email, or hello@besideyou.io].",
+    "For any complaint about how we handle personal data, contact our grievance officer, Subham Jena, at hello@besideyou.io. We resolve complaints within one month.",
    ],
   },
   {

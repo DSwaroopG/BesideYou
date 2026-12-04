@@ -49,7 +49,7 @@ export const examples = [
    "Referrals got us here. The CTOs we want have never heard of us.",
    "We emailed anyone with data in their title. Nobody we wanted replied.",
    "Each first email opens with something true, like their first data hire.",
-   "Calls with the right buyers, and we pay only when one actually happens.",
+   "Calls with the right buyers, and from month two, a month without one costs us no base fee.",
   ],
   buyer: "CTO · Head of Data",
   market: "Companies with more data than people to use it",

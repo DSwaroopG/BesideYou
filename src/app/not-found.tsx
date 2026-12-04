@@ -13,7 +13,7 @@ const places = [
  { href: "/solutions", label: "Solutions", line: "Everything the system does for you." },
  { href: "/how-it-works", label: "How it works", line: "What happens after you say yes." },
  { href: "/who-we-help", label: "Who we help", line: "Four kinds of firm we know well." },
- { href: "/why-besideyou", label: "Why BesideYou", line: "Why we only get paid when a call lands." },
+ { href: "/why-besideyou", label: "Why BesideYou", line: "From month two: no qualified calls, no base fee." },
  { href: "/contact", label: CTAS.lost, line: "Bring your hard questions." },
 ] as const;
 
@@ -27,7 +27,7 @@ export default function NotFound() {
   </div>
   <nav className="nf-places" aria-label="Pages on this site">
    <ol>{places.map((place, k) => <li style={{ "--k": k } as CSSProperties} key={place.href}>
-    <Link href={place.href}><span className="nf-num" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span><span className="nf-label">{place.label}</span><span className="nf-line">{place.line}</span><span className="nf-arrow" aria-hidden="true">↗</span></Link>
+    <Link href={place.href} data-umami-event={place.href === "/contact" ? "cta_404" : undefined}><span className="nf-num" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span><span className="nf-label">{place.label}</span><span className="nf-line">{place.line}</span><span className="nf-arrow" aria-hidden="true">↗</span></Link>
    </li>)}</ol>
   </nav>
  </section>;

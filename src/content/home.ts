@@ -6,8 +6,8 @@
 // numbers, no "Pilot", "Pipeline" or "qualified conversations"; "B2B lead generation" retired as too generic (2026-11-24): we say "booked sales calls".
 
 export const meta = {
- title: "BesideYou: Sales Calls With the Right Buyers",
- description: "BesideYou finds your buyers through cold email and books sales calls with them. You keep the system and pay only when a call with the right buyer happens.",
+ title: "BesideYou: Cold Email That Books Qualified Sales Calls",
+ description: "BesideYou books sales calls with your buyers through cold email. You keep the system. From month two: no qualified calls, no base fee.",
 } as const;
 
 export const problem = {
@@ -19,7 +19,7 @@ export const problem = {
   ["You send when you have time.", "It sends whether you have time or not."],
   ["Nobody owns the follow-up.", "Interested replies get an answer within one business day, usually the same day."],
   ["The list goes stale.", "Every buyer is checked and researched before we write."],
-  ["You pay for effort, whatever comes of it.", "Your fee follows the calls that land."],
+  ["You pay for effort, whatever comes of it.", "From month two: no qualified calls, no base fee."],
  ],
 } as const;
 

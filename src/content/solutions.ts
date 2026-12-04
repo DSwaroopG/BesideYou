@@ -8,7 +8,7 @@ import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "Solutions: Find Buyers, Book Sales Calls | BesideYou",
- description: "Everything we do to put sales calls on your calendar: finding buyers, checking fit, cold email, follow-ups, booking and a monthly report. Pay per call.",
+ description: "Everything we do to put sales calls on your calendar: finding buyers, checking fit, cold email, follow-ups, booking and a monthly report. Pay Per Qualified Call.",
 } as const;
 
 export const intro = {

@@ -20,7 +20,7 @@ export default function WhyPage() {
  return <>
   <PageBreadcrumb name="Why BesideYou" path="/why-besideyou" />
   <ScrollReveal selector=".of-rv" />
-  <PageIntro label={intro.label} title={intro.title} />
+  <PageIntro label={intro.label} title={intro.title} lead={intro.lead} below />
 
   <OfferFlight />
 
@@ -53,7 +53,7 @@ export default function WhyPage() {
 
   <section className="by-section by-grid of-close" aria-labelledby="of-close-title">
    <div className="by-span8 of-rv of-rise"><h2 id="of-close-title">{closing.title}</h2></div>
-   <Link className="by-action by-span4 of-rv of-rise" href="/contact">{closing.cta}<span aria-hidden="true">↗</span></Link>
+   <Link className="by-action by-span4 of-rv of-rise" href="/contact" data-umami-event="cta_why">{closing.cta}<span aria-hidden="true">↗</span></Link>
   </section>
  </>;
 }
