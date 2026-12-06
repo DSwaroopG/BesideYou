@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { PageBreadcrumb } from "@/components/structured-data";
-import { PageIntro } from "@/components/structure";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { OfferFlight } from "@/components/offer-flight";
 import { CaseStudies } from "@/components/case-studies";
 import { PillarArt, PILLAR_ART } from "@/components/pillar-art";
-import { intro, meta, pillars } from "@/content/why-besideyou";
+import { meta, pillars } from "@/content/why-besideyou";
 import "./offer.css";
 
 // Why BesideYou: the circling-vs-landing flight story (accountability, shown), then the owner's five
@@ -20,7 +19,6 @@ export default function WhyPage() {
  return <>
   <PageBreadcrumb name="Why BesideYou" path="/why-besideyou" />
   <ScrollReveal selector=".of-rv" />
-  <PageIntro label={intro.label} title={intro.title} />
 
   <OfferFlight />
 

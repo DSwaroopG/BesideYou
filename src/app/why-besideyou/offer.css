@@ -193,3 +193,9 @@
 .of-flight-head h2 { max-width:24ch; margin-top:8px; text-wrap:balance; }
 .of-flight[data-mode=pinned] .of-flight-head { width:min(calc(100% - 48px),1240px); margin-inline:auto; }
 @media (max-width:767px) { .of-flight-head { margin-bottom:28px; } .of-flight[data-mode=pinned] .of-flight-head { width:calc(100% - 40px); } }
+
+/* The page opens with the plane section's heading (the page intro was removed): it is the page's
+   h1, kept at section-heading size, with the usual intro spacing above it. */
+.of-flight-head { padding-top:96px; }
+.of-flight-head h1 { max-width:24ch; margin-top:8px; font-size:clamp(26px,3.4vw,38px); line-height:1.15; text-wrap:balance; }
+@media (max-width:767px) { .of-flight-head { padding-top:48px; } }

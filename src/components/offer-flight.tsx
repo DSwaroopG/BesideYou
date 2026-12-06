@@ -109,7 +109,7 @@ export function OfferFlight() {
  }, []);
 
  return <section ref={root} className="of-flight" aria-labelledby="of-flight-title" data-mode="static" data-scene="off">
-  <div className="of-flight-head"><p className="by-eyebrow">{flight.label}</p><h2 id="of-flight-title"><span className="by-intro-muted">{flight.muted}</span> {flight.title}</h2></div>
+  <div className="of-flight-head"><p className="by-eyebrow">{flight.label}</p><h1 id="of-flight-title"><span className="by-intro-muted">{flight.muted}</span> {flight.title}</h1></div>
   <div className="of-track"><div className="of-stage">
    <div className="of-visual">
     {/* Above the fold on load and often the largest paint: load it eagerly (Next 16 guidance). */}

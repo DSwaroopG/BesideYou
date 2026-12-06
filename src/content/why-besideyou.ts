@@ -10,10 +10,6 @@ export const meta = {
  description: "Why founder-led B2B firms choose BesideYou: you keep the system, you decide which calls count, and from month two, no qualified calls means no base fee.",
 } as const;
 
-export const intro = {
- label: "Why BesideYou",
- title: "No calls, no base fee.",
-} as const;
 
 // Four beats of the pinned flight scene. `at` is where each beat starts on the scroll track (0 to 1).
 export const flight = {
