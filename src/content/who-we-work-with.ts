@@ -23,10 +23,10 @@ export const intro = {
 // managed IT providers / B2B service firms, resting on "and other founder-led B2B sellers").
 // Each is presented as a person (an illustrative, faceless 3D figure) who explains their card as
 // you scroll. Ids double as deep links: /who-we-help#managed-it.
-// Speech lines (drafts) follow the owner's per-customer structure (2026-11-16): who they are, their
-// growth problem, why traditional outbound is not working, what BesideYou changes, and the outcome
-// to expect. Line 0 plays as the person walks in; lines 1 to 4 pair with the card row they point at
-// (buyer, market, opening line, qualified call). Outcome lines say what to expect, never results
+// Speech lines (drafts): line 0 plays as the person walks in; lines 1 to 4 pair with the card row
+// they point at, and the bubble label is that row's label (buyer, market, what changes, qualified
+// call), so what they say always matches what is lit. The card shows the client's situation, not
+// our targeting method (team audit 2026-12-05: no opening lines or playbook detail here). Outcome lines say what to expect, never results
 // achieved, so they cannot read as testimonials.
 export const examplesHead = {
  eyebrow: "Who they are",
@@ -35,8 +35,10 @@ export const examplesHead = {
  stamp: "Qualified",
  people: "For each customer type, a person stands beside the card and points at each row while they explain it.",
  // One label per speech line, in order.
- speechLabels: ["Who we are", "The growth problem", "Why cold email hasn’t worked", "What changes", "What to expect"],
- labels: { buyer: "Your buyer", market: "Their market", line: "An opening line", call: "A qualified call" },
+ speechLabels: ["Who we are", "Your buyer", "Their market", "What changes", "A qualified call"],
+ // The homepage line-up quotes speech[1] under this label.
+ problemLabel: "The growth problem",
+ labels: { buyer: "Your buyer", market: "Their market", line: "What changes", call: "A qualified call" },
  signals: ["Need", "Timing", "Money", "Next step"],
 } as const;
 
@@ -47,13 +49,13 @@ export const examples = [
   speech: [
    "We build models and data platforms for other companies.",
    "Referrals got us here. The CTOs we want have never heard of us.",
-   "We emailed anyone with data in their title. Nobody we wanted replied.",
-   "Each first email opens with something true, like their first data hire.",
+   "We do our best work where the data has outgrown the team.",
+   "We stop guessing and talk to the CTOs who need us.",
    "Calls with the right buyers, and from month two, a month without one costs us no base fee.",
   ],
   buyer: "CTO · Head of Data",
   market: "Companies with more data than people to use it",
-  line: "Saw you are hiring your first data engineer.",
+  line: "CTOs who need a data team hear from you first.",
   lit: ["Need", "Timing"],
  },
  {
@@ -61,14 +63,14 @@ export const examples = [
   name: "Software studios",
   speech: [
    "We design and build software products for founders and product teams.",
-   "Projects come in waves, and in between I’m the only one selling.",
-   "The cold emails we tried went to everyone. Hardly any had a real roadmap.",
-   "The opener points at what they are about to build.",
+   "Projects come in waves. The founders we want don’t know we exist.",
+   "We do our best work where the roadmap outruns the team.",
+   "We talk to founders while the project is still taking shape.",
    "Fewer, better calls with founders who are ready to build.",
   ],
   buyer: "Founder · Head of Product",
   market: "Product teams with more roadmap than engineers",
-  line: "Saw your roadmap promises a mobile app this year.",
+  line: "Founders hear from you before they hire.",
   lit: ["Need", "Money"],
  },
  {
@@ -76,14 +78,14 @@ export const examples = [
   name: "Managed IT providers",
   speech: [
    "We run IT for businesses in one or two industries.",
-   "Word of mouth keeps us busy, but the owner still does all the selling.",
-   "Generic IT emails go to every business. The practices we know ignore them.",
-   "The opener names something that just changed for their practice.",
+   "Word of mouth keeps us busy, but owners outside it never hear of us.",
+   "We know a few kinds of practice inside out.",
+   "New practices find us, not just friends of our clients.",
    "Calls with owners who have a real need and agree to a next step.",
   ],
   buyer: "Owner · Practice manager",
   market: "Clinics, law firms and accounting practices",
-  line: "Saw your practice is hiring for a second location.",
+  line: "Owners hear from you as their practice grows.",
   lit: ["Need", "Next step"],
  },
  {
@@ -91,14 +93,14 @@ export const examples = [
   name: "B2B service firms",
   speech: [
    "We sell a specialist service, and I still close every deal.",
-   "Referrals got us here, but I can’t plan a quarter around them.",
-   "Big, vague lead lists. Few of them looked like our best clients.",
-   "Every opener shows we did our homework on them.",
+   "Referrals got us here. The founders who need us don’t know our name.",
+   "Our best clients have a type, and we want more of them.",
+   "We can finally plan the quarter.",
    "Calls with buyers who have the timing and the budget.",
   ],
   buyer: "Founder · Managing director",
   market: "Companies that look like your best clients",
-  line: "Saw you are expanding into a new region.",
+  line: "Buyers like your best clients hear from you.",
   lit: ["Timing", "Money"],
  },
 ] as const;

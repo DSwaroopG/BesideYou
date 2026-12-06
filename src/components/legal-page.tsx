@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { LegalBlock, LegalSection } from "@/content/legal";
+import { LegalTocSpy } from "@/components/legal-toc-spy";
 
 // Long-form layout for /privacy (and /terms once its text exists): title, last-updated date, a short
 // plain-words summary, a contents list, then numbered sections. Text in [square brackets] marks a
@@ -31,7 +32,7 @@ export function LegalPage({ title, updated, summary, sections, contact }: { titl
   </header>
   <div className="lg-layout">
    <nav className="lg-toc" aria-label="On this page">
-    <p className="lg-toc-label">On this page</p>
+    <p className="lg-toc-label">On this page</p><LegalTocSpy />
     <ol>{sections.map((section, k) => <li key={section.id}><a href={`#${section.id}`}><span>{String(k + 1).padStart(2, "0")}</span>{section.title}</a></li>)}</ol>
    </nav>
    <div className="lg-body">

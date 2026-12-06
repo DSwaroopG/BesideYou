@@ -59,7 +59,7 @@ export default function SolutionsPage() {
    </div>
   </section>
 
-  <section className="by-section by-grid sl-close" aria-labelledby="sl-close-title">
+  <section className="by-section by-grid sl-close by-closeband" aria-labelledby="sl-close-title">
    <div className="by-span8 sl-rv sl-rise"><h2 id="sl-close-title">{closing.title}</h2></div>
    <Link className="by-action by-span4 sl-rv sl-rise" href="/contact" data-umami-event="cta_solutions">{closing.cta}<span aria-hidden="true">↗</span></Link>
   </section>

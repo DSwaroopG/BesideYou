@@ -60,10 +60,8 @@ export const solutions = {
 
 // "See the first email" (components/first-email.tsx). The visitor picks the kind of firm they run,
 // the buyer, and something that just changed at the buyer's company; the card shows how the first
-// email would open, with three notes on why it's written that way. Every email is an example:
-// invented names and companies, the visitor's firm as the sender. Draft copy for owner review.
-// The notes only repeat what the site already says about outreach (opens with something true about
-// them, short, approved before sending).
+// email would open. Every email is an example: invented names and companies, the visitor's firm as
+// the sender. No notes on how it is built (team audit 2026-12-05). Draft copy for owner review.
 export const firstEmail = {
  eyebrow: "Try it",
  title: "Pick a buyer and see the first email.",
@@ -72,11 +70,6 @@ export const firstEmail = {
  sender: "you@tryyourbrand.com",
  signName: "Your name",
  signFirm: "Your company",
- notes: [
-  "Opens with something true about them, not about you.",
-  "One line on what you do, in terms of their problem.",
-  "Asks one easy question they can answer in a line.",
- ],
  footnote: "You approve every email before anything is sent.",
  firms: [
   {

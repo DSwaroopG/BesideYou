@@ -369,3 +369,11 @@
  .hw-ledger > div:hover dt,.hw-compare-row:not(.hw-compare-head):hover > [role=rowheader] { color:var(--ink); transition:color .3s; }
  .hw-week:hover .hw-week-label { color:var(--ink); transition:color .3s; }
 }
+
+/* After the pinned steps (team audit 2026-12-05): the hint and its drawn line fade out on the last
+   step, and the next section rises into the empty lower part of the released stage, so no stray
+   line and no tall gap are left behind. */
+.hw-hint { transition:opacity .35s ease; }
+.hw-stages[data-mode=pinned][data-end=true] .hw-hint { opacity:0; }
+.hw-stages[data-mode=pinned] { margin-bottom:calc(-1 * clamp(0px, 14vh, 150px)); }
+.hw-stages[data-mode=pinned] + .by-section { position:relative; }

@@ -186,7 +186,6 @@
 @media (max-width:767px) {
  .hm-contrast { margin-top:36px; }
  .hm-contrast-row { grid-template-columns:minmax(0,1fr); gap:6px; padding:18px 0; }
- .hm-contrast-head { display:none; }
  .hm-system { grid-template-columns:minmax(0,1fr); margin-top:32px; }
  .hm-system li::before,.hm-system li:nth-child(n)::before { right:0; }
  .hm-system a { padding:26px 0 28px; }
@@ -356,3 +355,55 @@
  .hm-contrast-row:not(.hm-contrast-head):hover .hm-usual { opacity:.6; }
 }
 @media (prefers-reduced-motion:reduce) { .hm-hl,.hm-contrast-row::after { transition:none; } }
+
+/* ---------- Problem, redesigned (team audit 2026-12-05) ----------
+   Four columns: number, the old way (crossed out as it arrives), an arrow, and our way. Our cells
+   have no gap between rows, so together they read as one "With BesideYou" panel. Final looks are
+   the defaults; [data-reveal] only arms and plays them. */
+.hm-contrast-row { grid-template-columns:44px minmax(0,1fr) 72px minmax(0,1.12fr); gap:0; padding:0; align-items:stretch; }
+.hm-contrast-row > * { align-self:stretch; }
+.hm-cn { padding-top:28px; font:400 12px/1.6 var(--font-plex),monospace; font-style:normal; color:var(--accent); }
+.hm-contrast-row .hm-usual { padding:24px 24px 24px 0; text-decoration:none; color:var(--ink-45); }
+.hm-strike { background:linear-gradient(var(--ink-30),var(--ink-30)) no-repeat 0 55%; background-size:100% 1px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.hm-arrow { position:relative; display:block; }
+.hm-arrow::before { content:""; position:absolute; left:12px; right:18px; top:41px; height:1px; background:var(--ink-30); }
+.hm-arrow::after { content:""; position:absolute; right:18px; top:37px; width:8px; height:8px; border:solid var(--ink-30); border-width:1px 1px 0 0; transform:rotate(45deg); }
+.hm-contrast-head .hm-arrow::before,.hm-contrast-head .hm-arrow::after { display:none; }
+.hm-contrast-row .hm-ours { padding:24px 32px; background:var(--card); }
+.hm-contrast-head .hm-usual { padding:0 0 14px; }
+.hm-contrast-head .hm-ours { padding:16px 32px 14px; border-top:1.5px solid var(--ink); }
+.hm-contrast-head { padding:0; align-items:end; }
+.hm-contrast-row:last-child .hm-ours { padding-bottom:28px; }
+.hm-contrast-row:not(.hm-contrast-head)::before { left:0; right:0; }
+/* Arrival: the row line draws, the old way fades in and is crossed out, the arrow extends, ours slides in. */
+.hm-contrast-row[data-reveal=armed] .hm-strike { background-size:0 1px; }
+.hm-contrast-row[data-reveal=armed] > .hm-arrow { opacity:1; transform:scaleX(0); transform-origin:left; }
+.hm-contrast-row[data-reveal=in] .hm-strike { transition:background-size .7s var(--hm-step) calc(var(--rv) + .35s); }
+.hm-contrast-row[data-reveal=in] > .hm-arrow { transform-origin:left; transition:transform .55s var(--hm-ease) calc(var(--rv) + .7s); }
+.hm-contrast-row[data-reveal=in] > .hm-ours { transition:opacity .6s var(--hm-ease) calc(var(--rv) + .85s),transform .8s var(--hm-ease) calc(var(--rv) + .85s); }
+.hm-contrast-row[data-reveal=in] > .hm-cn { transition:opacity .5s var(--hm-ease) var(--rv),transform .6s var(--hm-ease) var(--rv); }
+@media (hover:hover) {
+ .hm-arrow::before,.hm-arrow::after { transition:border-color .3s,background-color .3s,translate .35s var(--hm-ease); }
+ .hm-contrast-row:not(.hm-contrast-head):hover .hm-arrow::before { background:var(--ink); }
+ .hm-contrast-row:not(.hm-contrast-head):hover .hm-arrow::after { border-color:var(--ink); translate:4px 0; }
+ .hm-contrast-row:not(.hm-contrast-head):hover .hm-ours { background:#fff; }
+ .hm-contrast-row .hm-ours { transition:background-color .3s; }
+}
+@media (max-width:1023px) {
+ .hm-contrast-row { grid-template-columns:36px minmax(0,1fr) 48px minmax(0,1.12fr); }
+ .hm-arrow::before { left:8px; right:12px; }
+ .hm-arrow::after { right:12px; }
+ .hm-contrast-row .hm-ours,.hm-contrast-head .hm-ours { padding-inline:22px; }
+}
+@media (max-width:767px) {
+ .hm-contrast-head { display:flex; align-items:center; gap:18px; padding:0 0 12px 28px; }
+ .hm-contrast-head .hm-cn,.hm-contrast-head .hm-arrow { display:none; }
+ .hm-contrast-row.hm-contrast-head .hm-usual,.hm-contrast-row.hm-contrast-head .hm-ours { padding:0; box-shadow:none; border:0; background:none; font-size:10.5px; }
+ .hm-contrast-row { grid-template-columns:28px minmax(0,1fr); padding:0 0 16px; }
+ .hm-contrast-row > .hm-cn { grid-row:1 / span 2; padding-top:18px; }
+ .hm-contrast-row .hm-usual { padding:16px 0 10px; }
+ .hm-arrow { display:none; }
+ .hm-contrast-row .hm-ours { grid-column:2; padding:14px 16px; box-shadow:inset 2px 0 0 var(--accent); }
+ .hm-contrast-row:last-child .hm-ours { padding-bottom:14px; }
+}
+@media (prefers-reduced-motion:reduce) { .hm-strike,.hm-arrow,.hm-arrow::before,.hm-arrow::after { transition:none!important; } }

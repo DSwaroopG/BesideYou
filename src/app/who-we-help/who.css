@@ -306,3 +306,14 @@ div.ww-pick { grid-template-columns:minmax(0,1fr); }
  .ww-close h2 { font-size:25px; }
  .ww-close .ww-close-line { font-size:16px; }
 }
+
+/* ---------- One highlight language on the card (team audit 2026-12-05) ----------
+   The row being explained: an accent bar inside the card's padding and an accent label. Values
+   read in ink; the market draws the site's thin gold underline (same as .by-hl), no half fill and
+   no tinted box, so there is one kind of highlight, not three. */
+.ww-quote { padding:0; background:none; border-left:0; color:var(--ink); }
+.ww-mark { background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 100%; background-size:calc(var(--rp, 1) * 100%) 2px; padding-bottom:2px; }
+.ww-examples[data-mode=pinned] .ww-row::before { left:-13px; }
+.ww-examples[data-mode=pinned] .ww-row[data-state=done] dt { color:var(--ink-45); }
+@media (max-width:1179px) { .ww-examples[data-mode=pinned] .ww-row::before { left:-11px; } }
+@media (max-width:767px) { .ww-examples[data-mode=pinned] .ww-row::before { left:-8px; } .ww-examples[data-mode=pinned] .ww-quote { padding:0; } }

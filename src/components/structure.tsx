@@ -29,11 +29,11 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return <footer className="by-foot" id="site-footer"><FooterMotion /><div className="by-wrap"><div className="by-foot-grid">
-   <div className="by-foot-brand"><Link className="by-foot-mark" href="/" aria-label="BesideYou home"><Image src="/by-logo-light.png" width={46} height={34} sizes="46px" alt=""/><span className="by-foot-wordmark">Beside<span>You</span></span></Link><p>{FOOTER_TAGLINE}</p><p className="by-foot-company">Bhubaneswar, Odisha, India</p></div>
+   <div className="by-foot-brand"><Link className="by-foot-mark" href="/" aria-label="BesideYou home"><Image src="/by-logo.png" width={40} height={40} sizes="40px" alt=""/><span className="by-foot-wordmark">Beside<span>You</span></span></Link><p>{FOOTER_TAGLINE}</p><p className="by-foot-company">Bhubaneswar, Odisha, India</p></div>
    <nav aria-label="Explore"><p className="by-foot-label">Explore</p><ul><li><Link href="/">Home</Link></li><li><Link href="/solutions">Solutions</Link></li><li><Link href="/how-it-works">How it works</Link></li><li><Link href="/who-we-help">Who we help</Link></li><li><Link href="/why-besideyou">Why BesideYou</Link></li><li><Link href="/contact" data-umami-event="cta_footer">{CTA_TEXT}</Link></li></ul></nav>
    <nav aria-label="Solutions"><p className="by-foot-label">Solutions</p><ul>{solutions.items.map(item => <li key={item.id}><Link href={`/solutions#${item.id}`}>{item.name}</Link></li>)}</ul></nav>
    <div><p className="by-foot-label">Contact</p><ul><li><a className="by-foot-mail" href="mailto:hello@besideyou.io">hello@besideyou.io</a></li><li><a href="https://www.linkedin.com/company/wearebesideyou">LinkedIn</a></li><li><a href="https://x.com/besideyou_io">X</a></li><li><a href="https://www.instagram.com/wearebesideyou">Instagram</a></li></ul></div>
-  </div><div className="by-foot-bottom"><p>© {new Date().getFullYear()} BesideYou · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></p><p>Bhubaneswar<LocalTime /></p></div></div></footer>;
+  </div><div className="by-foot-bottom"><p>© {new Date().getFullYear()} BesideYou · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></p><p>Bhubaneswar<LocalTime /></p></div></div><p className="by-foot-giant" aria-hidden="true">Beside<span>You</span></p></footer>;
 }
 
 // Page intro: the title on the left and the lead beside it on wide screens (stacked on phones). The

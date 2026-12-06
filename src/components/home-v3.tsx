@@ -16,15 +16,18 @@ function Head({ eyebrow, title, id, wide = false }: { eyebrow: string; title: st
  return <div className={`${wide ? "by-span8" : "by-span5"} hm-rv hm-rise`}><p className="by-eyebrow">{eyebrow}</p><h2 id={id} style={{ marginTop: 8 }}>{title}</h2></div>;
 }
 
-// 2. The problem, then the same four things with and without a system.
+// 2. The problem, then the same four things with and without a system: each row crosses out the
+// old way and hands over (arrow) to our way, which sits in one continuous panel.
 export function HomeProblem() {
  return <section className="by-section" aria-labelledby="hm-problem-title">
   <div className="by-grid hm-head"><Head eyebrow={problem.eyebrow} title={problem.title} id="hm-problem-title" wide /></div>
   <div className="hm-contrast" role="table" aria-label={`${problem.usual} compared with ${problem.ours}`}>
-   <div className="hm-contrast-row hm-contrast-head" role="row"><span role="columnheader">{problem.usual}</span><span role="columnheader" className="hm-ours">{problem.ours}</span></div>
+   <div className="hm-contrast-row hm-contrast-head" role="row"><i className="hm-cn" aria-hidden="true" /><span role="columnheader" className="hm-usual">{problem.usual}</span><i className="hm-arrow" aria-hidden="true" /><span role="columnheader" className="hm-ours">{problem.ours}</span></div>
    {problem.rows.map(([usual, ours], k) => <div className="hm-contrast-row hm-rv" role="row" style={order(k)} key={usual}>
-    <span role="cell" className="hm-usual">{usual}</span>
-    <span role="cell" className="hm-ours"><span className="hm-hl">{ours}</span></span>
+    <i className="hm-cn" aria-hidden="true">{String(k + 1).padStart(2, "0")}</i>
+    <span role="cell" className="hm-usual" data-label={problem.usual}><span className="hm-strike">{usual}</span></span>
+    <i className="hm-arrow" aria-hidden="true" />
+    <span role="cell" className="hm-ours" data-label={problem.ours}><span className="hm-hl">{ours}</span></span>
    </div>)}
   </div>
  </section>;

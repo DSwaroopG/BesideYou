@@ -57,6 +57,8 @@ export function HowStages() {
    dot.style.transform = `translateX(${(pos / (count - 1) * railWidth).toFixed(1)}px)`;
    stops.forEach((stop, k) => { stop.dataset.state = k === active ? "active" : k < active ? "reached" : "pending"; });
    chapters.forEach((chapter, k) => { chapter.dataset.state = k === active ? "active" : k < active ? "before" : "after"; });
+   // On the last step the "scroll through" hint has done its job; CSS fades it out.
+   section.dataset.end = String(active === count - 1);
    reveals.forEach((items, k) => {
     const local = k === 0 ? (raw + LEAD_IN) / (REVEAL_SPAN / count) : (progress - k / count) / (REVEAL_SPAN / count);
     const q = clamp(local);

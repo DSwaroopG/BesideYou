@@ -71,7 +71,7 @@ export default function HowItWorksPage() {
    <div className="by-grid"><SectionHead eyebrow={faq.eyebrow} title={faq.title} id="hw-faq-title" /><div className="by-span7"><Questions items={faq.items} itemClassName="hw-rv hw-rise" /></div></div>
   </section>
 
-  <section className="by-section by-grid hw-close" aria-labelledby="hw-close-title">
+  <section className="by-section by-grid hw-close by-closeband" aria-labelledby="hw-close-title">
    <div className="by-span8 hw-rv hw-rise"><h2 id="hw-close-title">{closing.title}</h2></div>
    <Link className="by-action by-span4 hw-rv hw-rise" href="/contact" data-umami-event="cta_howitworks">{closing.cta}<span aria-hidden="true">↗</span></Link>
   </section>

@@ -9,7 +9,7 @@ export const faq = {
  items: [
   {
    question: "What exactly does BesideYou do?",
-   answer: "We find the buyers you want and get them on a sales call with you, using cold email. We build the system on your side (the list, the domains, the emails), run it for you, and you take the calls.",
+   answer: "We find the buyers you want and get them on a sales call with you, using cold email. We build the system on your side (the list, the email addresses, the emails), run it for you, and you take the calls.",
   },
   {
    question: "Is this an agency or an AI software platform?",

@@ -33,16 +33,16 @@ export const stages = [
  {
   number: "02", name: "Build",
   title: "We build your list.",
-  body: "We find the companies and people that fit, check every email address and look into each person. We also set up separate email addresses under your brand’s name and get them ready to send. Your main company email is never used.",
+  body: "We find the companies and people that fit your checklist, and get everything ready to send under your brand’s name. Your main company email is never used.",
   fromYou: "Nothing to set up.",
-  fromUs: "The list and the email addresses, ready to go.",
+  fromUs: "Your buyer list, ready to go.",
  },
  {
   number: "03", name: "Send",
   title: "We write and send.",
-  body: "Each buyer gets three short emails, and the first one opens with something true about them. They go to the people who actually decide, and we check every day that they land in inboxes, not spam.",
+  body: "Short, personal emails go to the people who actually decide. You see them before anything goes out, and we keep watch every day after.",
   fromYou: "A quick read and an OK on the emails.",
-  fromUs: "Research, writing, sending and daily checks.",
+  fromUs: "The writing, the sending and the daily checks.",
  },
  {
   number: "04", name: "Reply",
@@ -72,19 +72,21 @@ export const vignettes = {
   rule: "2 of 4 needed",
   signed: "Signed by you",
  },
+ // Outcome only: what the client gets and the reassurance, not how sending is set up (team audit
+ // 2026-12-05: the look-alike domains and warm-up gave the method away).
  build: {
   own: "yourbrand.com",
   ownStatus: "never used",
-  lookalikes: ["tryyourbrand.com", "yourbrandhq.com"],
+  lookalikes: ["Sending, under your brand"],
   lookalikeStatus: "getting ready",
-  list: "Verified list",
-  listStatus: "every email checked",
+  list: "Your buyer list",
+  listStatus: "checked",
  },
  reach: {
-  heading: "one buyer · three emails",
-  line: "Saw your team opened a second office this year.",
-  lineCaption: "opening line, email 1",
-  emails: ["Email 1", "Email 2", "Email 3"],
+  heading: "your emails",
+  line: "Written for one buyer, not a list.",
+  lineCaption: "you OK it before it goes",
+  emails: ["First email", "Follow-ups"],
  },
  engage: {
   heading: "replies",
@@ -167,7 +169,7 @@ export const faq = {
   { question: "Do you send emails from my company address?", answer: "No. We set up separate email addresses under your brand’s name, so your main email is never at risk." },
   { question: "Who decides which calls count?", answer: "You do, in writing. The buyer checklist you sign names the job titles, the market and the signs to look for, and we only bill for calls that match it." },
   { question: "When do I see the price?", answer: "On the first call, before you sign anything." },
-  { question: "What do I keep if I leave?", answer: "The list, the domains and the emails. It was always your system." },
+  { question: "What do I keep if I leave?", answer: "The list, the email addresses and the emails. It was always your system." },
  ],
 } as const;
 

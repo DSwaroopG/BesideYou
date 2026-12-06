@@ -143,7 +143,7 @@ export function HomeWhoPeople() {
     <span className="hm-num"><span>{String(k + 1).padStart(2, "0")}</span> · {example.name}</span>
     <span className="hm-lines">
      <span className="hm-said">“{example.speech[0]}”</span>
-     <span className="hm-bubble" aria-hidden="true"><span className="hm-bubble-label">{examplesHead.speechLabels[1]}</span>{example.speech[1]}</span>
+     <span className="hm-bubble" aria-hidden="true"><span className="hm-bubble-label">{examplesHead.problemLabel}</span>{example.speech[1]}</span>
     </span>
    </Link>
   </li>)}</ul>
