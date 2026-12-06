@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/structure";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhoExamples } from "@/components/who-examples";
 import { WhoFitCheck } from "@/components/who-fit-check";
-import { closing, fitCheck, intro, meta } from "@/content/who-we-work-with";
+import { fitCheck, intro, meta } from "@/content/who-we-work-with";
 import "./who.css";
 
 export const metadata = pageMetadata(meta.title, meta.description, "/who-we-help", true);
@@ -21,7 +21,7 @@ export default function WhoWeHelpPage() {
  return <>
   <PageBreadcrumb name="Who we help" path="/who-we-help" />
   <ScrollReveal selector=".ww-rv" />
-  <PageIntro label={intro.label} title={intro.title} />
+  <PageIntro label={intro.label} title={intro.title} lead={intro.lead} below />
 
   <WhoExamples />
 
@@ -31,9 +31,5 @@ export default function WhoWeHelpPage() {
    <WhoFitCheck />
   </section>
 
-  <section className="by-section by-grid ww-close by-closeband" aria-labelledby="ww-close-title">
-   <div className="by-span8 ww-rv ww-rise"><h2 id="ww-close-title">{closing.title}</h2></div>
-   <Link className="by-action by-span4 ww-rv ww-rise" href="/contact" data-umami-event="cta_whowehelp">{closing.cta}<span aria-hidden="true">↗</span></Link>
-  </section>
  </>;
 }

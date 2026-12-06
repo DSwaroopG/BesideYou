@@ -8,4 +8,3 @@ export function ContrastSection() {
  return <HomeDifference />;
 }
 export function HomeOptions() { return <HomeOptionsShell><HomeOptionsContent /></HomeOptionsShell>; }
-export { HomeClosing } from "@/components/home-closing";

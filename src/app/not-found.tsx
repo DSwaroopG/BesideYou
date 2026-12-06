@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Page not found | BesideYou", robots:
 
 const places = [
  { href: "/", label: "Home", line: "Start from the top." },
- { href: "/solutions", label: "Solutions", line: "Everything the system does for you." },
+ { href: "/solutions", label: "What you get", line: "Everything the system does for you." },
  { href: "/how-it-works", label: "How it works", line: "What happens after you say yes." },
  { href: "/who-we-help", label: "Who we help", line: "Four kinds of firm we know well." },
  { href: "/why-besideyou", label: "Why BesideYou", line: "From month two: no qualified calls, no base fee." },

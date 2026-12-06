@@ -4,25 +4,28 @@
 // Naming follows the brief's banned list: "Pipeline Intelligence" became "Outbound reporting" and
 // "Lead Qualification" became "Buyer qualification". No AI claims (none in the company docs).
 // Rules: no prices or commercial terms, no em dashes, never call BesideYou an agency, no made-up numbers.
-import { CTAS } from "@/content/cta";
 
 export const meta = {
- title: "Solutions: Find Buyers, Book Sales Calls | BesideYou",
+ title: "What You Get: Find Buyers, Book Sales Calls | BesideYou",
  description: "Everything we do to put sales calls on your calendar: finding buyers, checking fit, cold email, follow-ups, booking and a monthly report. Pay Per Qualified Call.",
 } as const;
 
 export const intro = {
- label: "Solutions",
- title: "The whole job, from finding your buyers to booking the call.",
+ label: "What you get",
+ // Two-tone (round 2 fix 22): grey sentence, then ink.
+ muted: "Six things we build and run for you.",
+ title: "All six stay yours.",
 } as const;
 
 // The six parts, in plain words (owner feedback 2026-11-21: too much text, some of it confusing).
 // Each card shows a short name and one line; "how" and "you get" open on tap (components/solution-cards.tsx).
 // Ids double as deep links from the footer and the homepage (/solutions#booking).
 export const solutions = {
- eyebrow: "What you get",
- title: "Six things, done for you, all working as one.",
- gets: "You get",
+ // The page headline now says "Six things we build and run for you" (round 2 fix 22), so this
+ // section no longer repeats the label or the "six things" line (flagged for Subham).
+ eyebrow: "The six parts",
+ title: "Each part does one job, and they all work as one.",
+ gets: "Yours:",
  link: "See it step by step",
  items: [
   {
@@ -138,9 +141,4 @@ export const keep = {
  eyebrow: "Yours to keep",
  title: "Everything we build stays yours.",
  line: "The list of buyers, the email addresses and the emails stay with you, even if you leave.",
-} as const;
-
-export const closing = {
- title: "Want to see what yours would look like?",
- cta: CTAS.solutions,
 } as const;

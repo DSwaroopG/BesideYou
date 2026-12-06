@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { PageBreadcrumb, ServiceData } from "@/components/structured-data";
 import { PageIntro } from "@/components/structure";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { closing, firstEmail, intro, keep, meta, offer, provide, solutions, who } from "@/content/solutions";
+import { firstEmail, intro, keep, meta, offer, provide, solutions, who } from "@/content/solutions";
 import { SolutionCards } from "@/components/solution-cards";
 import { FirstEmail } from "@/components/first-email";
 import { examples } from "@/content/who-we-work-with";
@@ -18,9 +18,9 @@ function SectionHead({ eyebrow, title, id, wide = false }: { eyebrow: string; ti
 
 export default function SolutionsPage() {
  return <>
-  <PageBreadcrumb name="Solutions" path="/solutions" /><ServiceData />
+  <PageBreadcrumb name="What you get" path="/solutions" /><ServiceData />
   <ScrollReveal selector=".sl-rv" />
-  <PageIntro label={intro.label} title={intro.title} />
+  <PageIntro label={intro.label} muted={intro.muted} title={intro.title} />
 
   {/* The six parts as short cards; the detail opens on tap (components/solution-cards.tsx). */}
   <section className="by-section" aria-labelledby="sl-system-title">
@@ -59,9 +59,5 @@ export default function SolutionsPage() {
    </div>
   </section>
 
-  <section className="by-section by-grid sl-close by-closeband" aria-labelledby="sl-close-title">
-   <div className="by-span8 sl-rv sl-rise"><h2 id="sl-close-title">{closing.title}</h2></div>
-   <Link className="by-action by-span4 sl-rv sl-rise" href="/contact" data-umami-event="cta_solutions">{closing.cta}<span aria-hidden="true">↗</span></Link>
-  </section>
  </>;
 }

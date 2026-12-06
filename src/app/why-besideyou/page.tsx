@@ -6,12 +6,12 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { OfferFlight } from "@/components/offer-flight";
 import { CaseStudies } from "@/components/case-studies";
 import { PillarArt, PILLAR_ART } from "@/components/pillar-art";
-import { closing, intro, meta, pillars, vision } from "@/content/why-besideyou";
+import { intro, meta, pillars } from "@/content/why-besideyou";
 import "./offer.css";
 
 // Why BesideYou: the circling-vs-landing flight story (accountability, shown), then the owner's five
-// pillars (philosophy, approach, execution, accountability, vision), then real case studies once
-// they exist. The flight scene is a prototype pending Subham's review.
+// pillars minus the vision block (round 2 fix 23: philosophy, approach, execution, accountability),
+// then real case studies once they exist. The closing call to action lives in the footer (fix 4). The flight scene is a prototype pending Subham's review.
 export const metadata = pageMetadata(meta.title, meta.description, "/why-besideyou", true);
 
 const num = (k: number) => String(k + 1).padStart(2, "0");
@@ -35,25 +35,10 @@ export default function WhyPage() {
       {"link" in item && <Link className="by-text-link" href={item.link.href}>{item.link.label}<span aria-hidden="true">↗</span></Link>}
      </div>
     </li>)}
-    <li className="of-pillar of-rv">
-     <div className="of-pillar-side"><p className="of-pillar-label"><span>{num(pillars.items.length)}</span>{vision.label}</p><PillarArt kind="vision" /></div>
-     <div className="of-pillar-body">
-      <h3><span className="by-hl">{vision.title}</span></h3>
-      <div className="of-horizons">
-       {(["today", "next"] as const).map(key => <div className={`of-horizon of-horizon-${key}`} key={key}>
-        <p className="of-horizon-label">{vision[key].label}</p><h4>{vision[key].title}</h4><p>{vision[key].text}</p>
-       </div>)}
-      </div>
-     </div>
-    </li>
    </ol>
   </section>
 
   <CaseStudies rv="of-rv of-rise" />
 
-  <section className="by-section by-grid of-close by-closeband" aria-labelledby="of-close-title">
-   <div className="by-span8 of-rv of-rise"><h2 id="of-close-title">{closing.title}</h2></div>
-   <Link className="by-action by-span4 of-rv of-rise" href="/contact" data-umami-event="cta_why">{closing.cta}<span aria-hidden="true">↗</span></Link>
-  </section>
  </>;
 }

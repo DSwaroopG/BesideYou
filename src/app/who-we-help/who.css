@@ -317,3 +317,13 @@ div.ww-pick { grid-template-columns:minmax(0,1fr); }
 .ww-examples[data-mode=pinned] .ww-row[data-state=done] dt { color:var(--ink-45); }
 @media (max-width:1179px) { .ww-examples[data-mode=pinned] .ww-row::before { left:-11px; } }
 @media (max-width:767px) { .ww-examples[data-mode=pinned] .ww-row::before { left:-8px; } .ww-examples[data-mode=pinned] .ww-quote { padding:0; } }
+
+/* ---------- Round 2 (fixes 7 and 21) ----------
+   The rail's names are links (the picker). Cards show complete at once: no shimmer placeholders
+   and no row-by-row reveal; the row being explained keeps its accent bar. */
+a.ww-stop-label { text-decoration:none; padding-block:4px; cursor:pointer; transition:color .2s; }
+a.ww-stop-label::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.22,1,.36,1); }
+@media (hover:hover) { a.ww-stop-label:hover { color:var(--ink); } a.ww-stop-label:hover::after { transform:scaleX(1); } }
+a.ww-stop-label:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.ww-examples[data-mode=pinned] .ww-row[data-state=next] dd::before { display:none; }
+.ww-examples[data-mode=pinned] .ww-row[data-state=next] dd > * { opacity:1; }

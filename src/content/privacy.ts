@@ -15,9 +15,9 @@ export const privacy = {
   description: "What BesideYou collects, why, who we share it with, how long we keep it, and how to ask us to change or delete it.",
  },
  title: "Privacy Policy",
- updated: "4 December 2026",
+ updated: "December 7, 2026",
  summary: [
-  "This website sets no cookies and runs no ad trackers. We count visits with Umami, which works without cookies and does not identify you.",
+  "This website sets no cookies and runs no ad trackers. We count visits with a privacy-friendly analytics tool that works without cookies and does not identify you.",
   "If you send us a brief, we use it to reply to you and plan your call. Nothing else.",
   "If we emailed you for one of our clients, you can tell us to stop at any time and we will.",
   "We never sell personal data.",
@@ -49,9 +49,9 @@ export const privacy = {
    id: "what-we-collect",
    title: "What we collect",
    body: [
-    "**When you visit the website.** The site sets no cookies and runs no advertising or tracking tools. We use Umami, a privacy-friendly analytics tool, to count visits, the pages viewed, the site you came from and how far people get through the brief form. It does not use cookies and does not identify you. Fonts and images load from our own site, not from other companies. Our hosting provider keeps standard server logs (your IP address, browser type, the page you asked for and the time) to keep the site running and secure.",
+    "**When you visit the website.** The site sets no cookies and runs no advertising or tracking tools. We use a privacy-friendly analytics tool to count visits, the pages viewed, the site you came from and how far people get through the brief form. It does not use cookies and does not identify you. Fonts and images load from our own site, not from other companies. Our hosting provider keeps standard server logs (your IP address, browser type, the page you asked for and the time) to keep the site running and secure.",
     "**When you send us a brief.** We collect your name, company, role, work email, how you find clients today and what you want from the call. Your IP address is held in memory for up to 15 minutes to block repeated spam submissions, then dropped. It is not saved with your brief. A hidden field catches spam bots; anything typed into it is thrown away.",
-    "**When we email you for a client.** We use business contact details: your name, job title, company, work email address and facts about your company, such as hiring news or recent announcements. These come from public sources (company websites, public profiles, news) and from business data providers such as Apollo. If you reply, we keep your reply.",
+    "**When we email you for a client.** We use business contact details: your name, job title, company, work email address and facts about your company, such as hiring news or recent announcements. These come from public sources (company websites, public profiles, news) and from business data providers. If you reply, we keep your reply.",
     "**When you are our client.** We keep your contact and billing details, the buyer checklist you sign, the emails you approve, and our messages with you.",
    ],
   },
@@ -96,9 +96,10 @@ export const privacy = {
     "We never sell personal data or share it for advertising. We share it only with:",
     { list: [
      "the client we are emailing for, when you reply with interest or book a call with them;",
-     "service providers who run parts of our work for us: website hosting (Vercel), website analytics (Umami), our workflow, email and team tools (n8n, Google Workspace, Slack), our email sending and checking tools (Smartlead, Reoon), our contact data provider (Apollo), our booking tool (cal.com), an AI tool that helps sort replies (Claude, by Anthropic) and messaging (WhatsApp, for call briefs sent to our clients). They may use the data only to provide their service to us;",
+     "service providers who run parts of our work for us: website hosting, website analytics, our workflow, email and team tools, our email sending and email checking tools, a business contact data provider, a booking tool, an AI tool that helps sort replies, and messaging for call briefs sent to our clients. They may use the data only to provide their service to us;",
      "authorities, when the law requires it.",
     ] },
+    "If you want to know which providers we use, write to hello@besideyou.io and we will tell you.",
    ],
   },
   {

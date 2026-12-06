@@ -2,7 +2,6 @@
 // Source of truth: docs/besideyou-company-context.md and docs/website-build-brief-swaroop.md.
 // Lines marked LOCKED must not be reworded. All other lines are drafts pending owner review.
 // Rules: no prices, no em dashes, never call BesideYou an agency, no made-up numbers, no volume promises.
-import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "How It Works: Cold Email, Pay Per Qualified Call | BesideYou",
@@ -171,9 +170,4 @@ export const faq = {
   { question: "When do I see the price?", answer: "On the first call, before you sign anything." },
   { question: "What do I keep if I leave?", answer: "The list, the email addresses and the emails. It was always your system." },
  ],
-} as const;
-
-export const closing = {
- title: "Your system. Beside you.",
- cta: CTAS.how,
 } as const;

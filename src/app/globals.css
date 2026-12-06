@@ -769,3 +769,32 @@ img { display:block; max-width:100%; }
  .by-questions details p { padding:0 14px 22px 48px; }
 }
 @media (prefers-reduced-motion:reduce) { .by-questions summary,.by-questions details,.by-questions summary .by-q-icon { transition:none; } }
+.by-intro-muted { color:var(--ink-30); }
+
+/* ---------- Footer v2 (round 2 fix 4 and fix 19) ----------
+   Top to bottom: founding-clients line, this page's closing line and one gold button, columns,
+   bottom bar, wordmark. Gold stays a fill (the dot, the button, the strip). */
+.by-foot { padding-top:0; }
+.by-foot-founding { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin:0; padding:16px 0; border-bottom:1px solid var(--rule); font-size:14.5px; line-height:1.5; color:var(--ink-70); }
+.by-foot-founding[hidden] { display:none; }
+.by-foot-founding-label { display:inline-flex; align-items:center; gap:8px; font:400 11px/1.6 var(--font-plex),monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
+.by-foot-founding-label::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+.by-foot-founding strong { font-weight:500; color:var(--ink); }
+.by-foot-cta { display:flex; align-items:center; justify-content:space-between; gap:32px; padding-block:56px; border-bottom:1px solid var(--rule); }
+.by-foot-cta-line { margin:0; max-width:24ch; font-size:40px; line-height:1.12; letter-spacing:-.015em; font-weight:500; color:var(--ink); text-wrap:balance; }
+.by-foot-cta .by-action { flex:none; }
+.by-foot-grid { padding-top:48px; }
+.by-foot-brand > p.by-foot-muted { margin-top:8px; font-size:14px; color:var(--ink-45); }
+.by-foot-note { display:block; margin-top:2px; font-size:13px; line-height:1.5; color:var(--ink-45); }
+.by-foot-social { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:8px; }
+.by-foot-social span[aria-hidden] { font-size:.85em; }
+.by-foot-giant { font-size:clamp(64px,12vw,150px); }
+@media (max-width:767px) {
+ .by-foot { padding-top:0; }
+ .by-foot-founding { padding:12px 0; font-size:13.5px; }
+ .by-foot-cta { flex-direction:column; align-items:stretch; gap:20px; padding-block:40px; }
+ .by-foot-cta-line { font-size:28px; }
+ .by-foot-cta .by-action { width:100%; }
+ .by-foot-grid { padding-top:36px; }
+ .by-foot-social { margin-top:0; }
+}

@@ -377,3 +377,24 @@
 .hw-stages[data-mode=pinned][data-end=true] .hw-hint { opacity:0; }
 .hw-stages[data-mode=pinned] { margin-bottom:calc(-1 * clamp(0px, 14vh, 150px)); }
 .hw-stages[data-mode=pinned] + .by-section { position:relative; }
+
+/* ---------- Phones (round 2 fix 1) ----------
+   The step scroll leaves no tall gap: the next section rises by the empty space measured under the
+   last step (--hw-tail, set by how-stages.tsx), keeping the normal 56px section gap.
+   The three-week timeline is one continuous vertical line: ring dots for weeks 1 and 2, the amber
+   dot for week 3, label and text to the right. No short horizontal lines. */
+@media (max-width:767px) {
+ .hw-stages[data-mode=pinned] { margin-bottom:calc(56px - var(--hw-tail, 0px)); }
+ .hw-weeks { grid-template-columns:minmax(0,1fr); row-gap:0; margin-top:32px; }
+ .hw-weeks::after { display:none; }
+ .hw-week { padding:0 0 28px 34px; }
+ .hw-week:last-child { padding-bottom:0; }
+ .hw-week::before { z-index:1; left:0; right:auto; top:3px; width:14px; height:14px; border-radius:50%; background:var(--paper); border:1.5px solid var(--ink); box-sizing:border-box; transform-origin:center; }
+ .hw-week:last-child::before { background:var(--gold); }
+ .hw-week::after { left:6.25px; top:10px; bottom:-10px; width:1.5px; height:auto; transform-origin:top; }
+ .hw-week:last-child::after { display:none; }
+ .hw-week p:last-child { margin-top:6px; }
+ .hw-weeks[data-reveal=armed] .hw-week::before { transform:scale(0); }
+ .hw-weeks[data-reveal=armed] .hw-week::after { transform:scaleY(0); }
+ .hw-weeks[data-reveal=in] .hw-week::after { transition:transform .6s var(--hw-step) calc(var(--rv) + var(--k) * .6s + .2s); }
+}

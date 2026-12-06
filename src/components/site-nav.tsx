@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLink } from "@/components/home-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { LocalTime } from "@/components/local-time";
 
 const navigation = [
- { label: "Solutions", href: "/solutions" },
+ { label: "What you get", href: "/solutions" },
  { label: "How It Works", href: "/how-it-works" },
  { label: "Who We Help", href: "/who-we-help" },
  { label: "Why BesideYou", href: "/why-besideyou" },
@@ -86,7 +87,7 @@ export function SiteNav({ cta, menuCta }: { cta: ReactNode; menuCta: ReactNode }
   <button type="button" className="by-menu-button" popoverTarget="site-menu"><i aria-hidden="true"></i><span>Menu</span></button>
   <div id="site-menu" className="by-menu" popover="auto">
    <div className="by-menu-top"><div className="by-wrap by-menu-bar">
-    <Link className="by-mark" href="/" aria-label="BesideYou"><Image src="/by-logo.png" width={48} height={48} sizes="48px" loading="eager" alt=""/><span className="by-wordmark">Beside<span>You</span></span></Link>
+    <HomeLink className="by-mark"><Image src="/by-logo.png" width={48} height={48} sizes="48px" loading="eager" alt=""/><span className="by-wordmark">Beside<span>You</span></span></HomeLink>
     <button type="button" className="by-menu-button" popoverTarget="site-menu" popoverTargetAction="hide" autoFocus><i aria-hidden="true"></i><span>Close</span></button>
    </div></div>
    <nav className="by-wrap by-menu-index" aria-label="Site menu"><ol className="by-menu-list">

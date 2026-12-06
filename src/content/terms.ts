@@ -12,7 +12,7 @@ export const terms = {
   description: "The terms for using the BesideYou website and sending us a brief, and how they relate to the agreement our clients sign.",
  },
  title: "Terms of Service",
- updated: "4 December 2026",
+ updated: "December 4, 2026",
  summary: [
   "These terms cover using this website and sending us a brief.",
   "Working with us is covered by a separate agreement that you sign. Nothing on this site is a binding offer on its own.",

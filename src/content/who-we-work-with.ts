@@ -6,7 +6,6 @@
 // Rules: segments are examples, never the whole audience. Fit criteria in plain words: no team
 // sizes, years or headcounts. No prices or commercial terms, no em dashes, never call BesideYou
 // an agency, no made-up numbers.
-import { CTAS } from "@/content/cta";
 
 export const meta = {
  title: "Who We Help: Founder-Led B2B Firms | BesideYou",
@@ -16,7 +15,9 @@ export const meta = {
 export const intro = {
  label: "Who we help",
  // LOCKED who-it-is-for line.
- title: "For founder-led teams whose growth still depends on reaching the right buyers, not more of them.",
+ // Round 2 fix 21 (option 3).
+ title: "If you still close every deal yourself, this is for you.",
+ lead: "Four kinds of firms we built this for, and others like them.",
 } as const;
 
 // The four examples follow the brief's locked hero rotation (AI and data teams / software studios /
@@ -30,7 +31,8 @@ export const intro = {
 // achieved, so they cannot read as testimonials.
 export const examplesHead = {
  eyebrow: "Who they are",
- title: "Four kinds of firm we know well, and others where the founder still sells.",
+ title: "Pick yours.",
+ pick: "Pick a kind of firm",
  hint: "Scroll to meet them",
  stamp: "Qualified",
  people: "For each customer type, a person stands beside the card and points at each row while they explain it.",
@@ -144,9 +146,4 @@ export const fitCheck = {
   no: ["Honestly, we’re probably not right for you.", "Better to hear it now than after you’ve signed. Here’s why:"],
  },
  reset: "Start over",
-} as const;
-
-export const closing = {
- title: "Sounds like you? Let’s talk.",
- cta: CTAS.who,
 } as const;

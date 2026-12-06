@@ -10,8 +10,6 @@ import { stages, stagesHead, vignettes } from "@/content/how-it-works";
 // threshold on their stage's local progress; CSS decides how a pending element looks.
 const PIN_QUERY = "(min-width: 900px) and (min-height: 700px), (max-width: 899px) and (min-height: 680px)";
 const DOT_WINDOW = .07;   // share of the track over which the rail dot travels to the next stop
-const REVEAL_SPAN = .7;   // share of a stage's window used for its vignette reveal
-const LEAD_IN = .12;      // stage 01 starts revealing slightly before the stage pins
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const ease = (value: number) => value < .5 ? 2 * value * value : 1 - (-2 * value + 2) ** 2 / 2;
@@ -45,7 +43,13 @@ export function HowStages() {
   const render = () => {
    frame = 0;
    if (!pinned) { showAll(); return; }
-   if (measure) { stickyTop = parseFloat(getComputedStyle(stage).top) || 0; railWidth = rail.clientWidth; measure = false; }
+   if (measure) {
+    stickyTop = parseFloat(getComputedStyle(stage).top) || 0; railWidth = rail.clientWidth; measure = false;
+    // Empty space under the last step once the stage releases; phones pull the next section up by
+    // this much so the gap after the steps matches every other section gap (round 2 fix 1).
+    const last = chapters[count - 1].getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+    section.style.setProperty("--hw-tail", `${Math.max(0, Math.round(stage.clientHeight - last))}px`);
+   }
    // 0 when the stage first sticks under the header, 1 when it is about to release.
    const raw = (stickyTop - track.getBoundingClientRect().top) / Math.max(1, track.offsetHeight - stage.clientHeight);
    const progress = clamp(raw);
@@ -59,11 +63,9 @@ export function HowStages() {
    chapters.forEach((chapter, k) => { chapter.dataset.state = k === active ? "active" : k < active ? "before" : "after"; });
    // On the last step the "scroll through" hint has done its job; CSS fades it out.
    section.dataset.end = String(active === count - 1);
-   reveals.forEach((items, k) => {
-    const local = k === 0 ? (raw + LEAD_IN) / (REVEAL_SPAN / count) : (progress - k / count) / (REVEAL_SPAN / count);
-    const q = clamp(local);
-    items.forEach(([el, at]) => { el.dataset.on = String(q >= at); });
-   });
+   // One job per page (round 2 fix 7): each step's picture shows complete and still; only the step
+   // itself fades in as you reach it. The moving story is the homepage hero's alone.
+   reveals.forEach(items => items.forEach(([el]) => { el.dataset.on = "true"; }));
   };
 
   const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
@@ -150,7 +152,7 @@ const VIGNETTES: ReactNode[] = [
   <ol className="hw-seq">{reach.emails.map((name, i) => <li className="hw-fade" data-at={(.18 + i * .12).toFixed(2)} key={name}>
    <i className={i === 0 ? "hw-seq-dot hw-dot" : "hw-seq-dot"} data-at={i === 0 ? ".5" : undefined} />
    <span>{name}</span>
-   {i === 0 ? <span className="hw-swap" data-at=".5"><span className="hw-swap-a">sending…</span><span className="hw-swap-b">sent</span></span> : <span className="hw-muted">scheduled</span>}
+   {i === 0 ? <span className="hw-swap">sent</span> : <span className="hw-muted">scheduled</span>}
   </li>)}</ol>
  </div>,
 

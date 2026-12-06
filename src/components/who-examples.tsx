@@ -111,7 +111,9 @@ export function WhoExamples() {
    chapters.forEach((chapter, k) => { chapter.dataset.state = k === story.chapter ? "active" : k < story.chapter ? "before" : "after"; });
    rows[story.chapter].forEach((row, r) => { row.dataset.state = story.allDone || r < story.row ? "done" : r === story.row ? "active" : "next"; });
    lines[story.chapter].forEach((line, j) => { line.dataset.state = j === story.line ? "on" : "off"; });
-   fillCard(story.chapter, story.local, story.allDone);
+   // One job per page (round 2 fix 7): the card shows complete at once; only the row being talked
+   // about is highlighted, in step with the bubble.
+   fillCard(story.chapter, story.local, true);
    chapters[story.chapter].dataset.talking = String(story.line >= 0);
    let pos = 0;
    for (let k = 1; k < PEOPLE; k++) pos += ease(clamp((progress - k / PEOPLE + DOT_WINDOW) / DOT_WINDOW));
@@ -217,11 +219,13 @@ export function WhoExamples() {
   <p className="by-sr-only">{examplesHead.people}</p>
 
   <div className="ww-track"><div className="ww-stage">
-   <div className="ww-rail" aria-hidden="true">
-    <span className="ww-rail-line"><i /></span>
-    <span className="ww-rail-dot" />
-    <ol className="ww-stops">{examples.map((example, k) => <li className="ww-stop" data-state="reached" style={{ "--k": k } as CSSProperties} key={example.id}>
-     <span className="ww-stop-mark" /><span className="ww-stop-label"><span className="ww-stop-num">{String(k + 1).padStart(2, "0")}</span>{example.name}</span>
+   {/* The rail doubles as the picker ("Pick yours.", round 2 fix 21): each name is a same-page link
+       that fromClick turns into a jump to that person's chapter. */}
+   <div className="ww-rail">
+    <span className="ww-rail-line" aria-hidden="true"><i /></span>
+    <span className="ww-rail-dot" aria-hidden="true" />
+    <ol className="ww-stops" aria-label={examplesHead.pick}>{examples.map((example, k) => <li className="ww-stop" data-state="reached" style={{ "--k": k } as CSSProperties} key={example.id}>
+     <span className="ww-stop-mark" aria-hidden="true" /><a className="ww-stop-label" href={`#${example.id}`}><span className="ww-stop-num" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span>{example.name}</a>
     </li>)}</ol>
    </div>
 

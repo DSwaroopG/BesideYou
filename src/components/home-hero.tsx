@@ -6,8 +6,9 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react
 import { HeroScene, HERO_BOOKED_EVENT } from "@/components/hero-scene";
 
 const HERO = {
- muted: "The system that finds your clients",
- rest: "should belong to you, not to your agency.",
+ // Round 2 fix 20 (Subham, 2026-12-06): say what we sell first (grey), then ownership (ink).
+ muted: "We book qualified sales calls with your buyers.",
+ rest: "The system that does it stays yours.",
  // LOCKED rotation (brief): four segments, then "founder-led B2B sellers like you.", looping (2026-11-30)
  segments: ["AI and data teams.", "software studios.", "managed IT providers.", "B2B service firms.", "founder-led B2B sellers like you."],
  spoken: "We build it for AI and data teams, software studios, managed IT providers, B2B service firms and other founder-led B2B sellers.",
