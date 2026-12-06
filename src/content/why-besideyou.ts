@@ -13,7 +13,6 @@ export const meta = {
 export const intro = {
  label: "Why BesideYou",
  title: "No calls, no base fee.",
- lead: "From your second month, a month with no qualified calls costs you no base fee, and you can leave that day.",
 } as const;
 
 // Four beats of the pinned flight scene. `at` is where each beat starts on the scroll track (0 to 1).

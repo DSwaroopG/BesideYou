@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/site-nav";
 import { LocalTime } from "@/components/local-time";
 import { FooterMotion } from "@/components/footer-motion";
 import { FooterCta } from "@/components/footer-cta";
+import { FooterWordmark } from "@/components/footer-wordmark";
 import { HomeLink } from "@/components/home-link";
 import { footer } from "@/content/footer";
 // Footer v2 (round 2 fix 4): founding-clients line, this page's closing line and button, brand line,
@@ -48,7 +49,7 @@ export function SiteFooter() {
     </ul></div>
    </div>
    <div className="by-foot-bottom"><p>© {new Date().getFullYear()} BesideYou · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></p><p>{footer.place}<LocalTime /></p></div>
-  </div><p className="by-foot-giant" aria-hidden="true">Beside<span>You</span></p></footer>;
+  </div><FooterWordmark /></footer>;
 }
 
 // Page intro: the title on the left and the lead beside it on wide screens (stacked on phones). The

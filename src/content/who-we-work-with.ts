@@ -30,7 +30,6 @@ export const intro = {
 // our targeting method (team audit 2026-12-05: no opening lines or playbook detail here). Outcome lines say what to expect, never results
 // achieved, so they cannot read as testimonials.
 export const examplesHead = {
- eyebrow: "Who they are",
  title: "Pick yours.",
  pick: "Pick a kind of firm",
  hint: "Scroll to meet them",

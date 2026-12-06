@@ -118,6 +118,18 @@ export const offer = {
  eyebrow: "One offer",
  title: "Pay Per Qualified Call: tied to calls, not emails or hours.", // Keeps the LOCKED offer name.
  link: "Why it works this way",
+ // How a bill is built, shown as shapes, never amounts (no prices on the site). Blocks are
+ // illustrative; the agreement sets the real fees.
+ bill: {
+  title: "How a month is billed",
+  tag: "Example, not a quote",
+  legend: { setup: "Setup", base: "Monthly base", call: "Each qualified call" },
+  months: [
+   { label: "Month one", parts: ["setup", "base", "call", "call", "call"], note: "Setup, base and each qualified call." },
+   { label: "A month with calls", parts: ["base", "call", "call"], note: "Base and each qualified call." },
+   { label: "A month with none", parts: [], note: "From month two: nothing to pay, and you can leave that day." },
+  ],
+ },
 } as const;
 
 // 24.7: the "Who it's for" section is now this one link.

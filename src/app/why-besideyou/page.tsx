@@ -20,7 +20,7 @@ export default function WhyPage() {
  return <>
   <PageBreadcrumb name="Why BesideYou" path="/why-besideyou" />
   <ScrollReveal selector=".of-rv" />
-  <PageIntro label={intro.label} title={intro.title} lead={intro.lead} below />
+  <PageIntro label={intro.label} title={intro.title} />
 
   <OfferFlight />
 

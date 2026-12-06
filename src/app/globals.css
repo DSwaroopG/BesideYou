@@ -111,7 +111,10 @@ img { display:block; max-width:100%; }
  .by-questions details[open] p { animation:none; }
 }
 .by-contact-email:hover { text-decoration-thickness:2px; }
-.by-mark:hover { outline:1px solid var(--accent); outline-offset:3px; }
+/* Logo hover: the icon tilts (no box); keyboard focus keeps the outline from a:focus-visible. */
+.by-mark img { transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
+@media (hover:hover) { .by-mark:hover img { transform:rotate(-8deg) scale(1.08); } }
+@media (prefers-reduced-motion:reduce) { .by-mark img { transition:none; } }
 @media(prefers-reduced-motion:reduce) {
  .by-action > span,.by-text-link > span,.by-text-link::after,.by-company,.by-company > *,.by-questions summary span { transition:none; }
  .by-action:hover > span,.by-text-link:hover > span,.by-company:hover > *,.by-questions summary:hover span { transform:none; }
@@ -724,7 +727,6 @@ img { display:block; max-width:100%; }
 .by-foot-bottom { border-top-color:var(--rule); color:var(--ink-45); }
 /* The name, set large and quiet, sinks into the bottom edge over a gold strip. */
 .by-foot-giant { margin:24px 0 0; padding-inline:max(24px, calc((100% - 1240px) / 2)); font-size:clamp(64px,19.4vw,280px); font-weight:500; line-height:.78; letter-spacing:-.045em; color:#E2DCD0; white-space:nowrap; user-select:none; }
-.by-foot-giant > span { color:#DDD4E0; }
 .by-foot::after { content:""; display:block; height:8px; background:var(--gold); }
 @media (max-width:767px) {
  .by-section.by-closeband { padding-top:28px; margin-bottom:56px; row-gap:20px; }
@@ -837,3 +839,22 @@ img { display:block; max-width:100%; }
  .fq-a p { padding-right:12px; }
 }
 @media (prefers-reduced-motion:reduce) { .fq-panel { animation:none; } .fq-a,.fq-icon,.fq-icon::before,.fq-icon::after,.fq-tabs [role=tab]::before,.fq-tabs [role=tab]::after { transition:none; } }
+
+/* ---------- Footer wordmark in motion (components/footer-wordmark.tsx) ----------
+   --p (0 to 1, on .by-foot) is scroll progress into the page's end. Each letter rises out of the
+   gold strip in turn with a tilt that settles; the strip draws across in step. --lift (per letter)
+   follows the pointer. Defaults show the finished state (no JS, reduced motion, print). */
+.by-foot-giant { display:flex; clip-path:inset(-60% -4% 0 -4%); }
+.fw-l { --t:clamp(0, calc(var(--p, 1) * 1.75 - var(--i) * .085), 1); display:inline-block; color:#E2DCD0; transform-origin:50% 100%;
+ transform:translateY(calc((1 - var(--t)) * 92% - var(--lift, 0) * 9%)) rotate(calc((1 - var(--t)) * 10deg)) scale(calc(1 + var(--lift, 0) * .04));
+ opacity:calc(.25 + var(--t) * .75);
+ transition:transform .5s cubic-bezier(.22,1,.36,1),color .4s ease; }
+.fw-you { color:#DDD4E0; }
+@media (hover:hover) and (pointer:fine) {
+ .fw-l { color:color-mix(in srgb, var(--ink) calc(var(--lift, 0) * 14%), #E2DCD0); }
+ .fw-you { color:color-mix(in srgb, var(--accent) calc(var(--lift, 0) * 45%), #DDD4E0); }
+}
+.by-foot::after { transform:scaleX(var(--p, 1)); transform-origin:left; }
+@media (prefers-reduced-motion:reduce) { .fw-l { transition:none; } }
+/* A section that opts out of the drawn divider (section-rules.tsx). */
+.by-section.by-norule { border-top:0; padding-top:0; }

@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const drawn = new Set<string>();
-const selector = ".by-top,.by-section,.by-company,.by-questions details";
+// .by-norule opts a section out of the drawn divider.
+const selector = ".by-top,.by-section:not(.by-norule),.by-company,.by-questions details";
 
 export function SectionRules() {
  const pathname = usePathname();

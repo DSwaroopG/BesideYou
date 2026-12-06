@@ -192,3 +192,50 @@
 .sl-who-line { margin:0 0 120px; padding-top:20px; border-top:1px solid var(--rule); }
 .sl-who-line .by-text-link { margin-top:0; }
 @media (max-width:767px) { .sl-who-line { margin-bottom:56px; } }
+
+/* ---------- One offer: how a month is billed (shapes, never amounts) ---------- */
+.sl-offer { align-items:center; }
+.sl-offer-copy { grid-column:1 / span 6; }
+@media (max-width:1023px) { .sl-offer-copy { grid-column:1 / -1; } }
+.sl-bill { grid-column:8 / span 5; margin:0; padding:22px 24px 18px; background:var(--card); border:1px solid var(--rule); border-top:1.5px solid var(--ink); }
+.sl-bill-head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--rule); font:400 11px/1.6 var(--font-plex),monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
+.sl-bill-tag { color:var(--ink-45); letter-spacing:.06em; }
+.sl-bill-months { margin:0; padding:0; list-style:none; }
+.sl-bill-months li { display:grid; grid-template-columns:130px minmax(0,1fr); gap:6px 16px; align-items:center; padding:14px 0; border-bottom:1px solid var(--rule); }
+.sl-bill-label { font:400 11px/1.5 var(--font-plex),monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-45); }
+.sl-bill-bar { display:flex; gap:3px; height:18px; }
+.sl-bill-bar i { display:block; height:100%; transform-origin:left; }
+.sl-bill-setup { width:24%; background:var(--ink); }
+.sl-bill-base { width:30%; background:var(--accent); }
+.sl-bill-call { width:7%; background:var(--gold); }
+.sl-bill-zero { width:100%; border:1px dashed var(--ink-30); font:400 11px/16px var(--font-plex),monospace; font-style:normal; color:var(--ink-45); padding-left:8px; }
+.sl-bill-note { grid-column:2; font-size:14px; line-height:1.45; color:var(--ink-70); }
+.sl-bill-months li[data-empty=true] .sl-bill-note { color:var(--ink); font-weight:500; }
+.sl-bill-legend { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:14px; font-size:13px; color:var(--ink-70); }
+.sl-bill-legend span { display:inline-flex; align-items:center; gap:7px; }
+.sl-bill-legend i { display:block; width:10px; height:10px; }
+/* The bars build block by block when the card scrolls in. */
+.sl-bill[data-reveal=armed] .sl-bill-bar i { transform:scaleX(0); }
+.sl-bill[data-reveal=in] .sl-bill-bar i { transition:transform .45s cubic-bezier(.65,0,.35,1) calc(.25s + var(--k) * .35s + var(--i) * .09s); }
+@media (max-width:1023px) { .sl-bill { grid-column:1 / -1; } }
+@media (max-width:767px) {
+ .sl-bill { padding:18px 16px 14px; }
+ .sl-bill-months li { grid-template-columns:minmax(0,1fr); }
+ .sl-bill-note { grid-column:1; }
+}
+
+/* ---------- The four people, linking to their chapters on Who We Help ---------- */
+.sl-people-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:0 0 8px; padding:0; list-style:none; }
+.sl-people-list li { --d:calc(var(--k) * 90ms); }
+.sl-people-list a { display:block; color:var(--ink); text-decoration:none; }
+.sl-people-photo { display:block; aspect-ratio:4 / 3; overflow:hidden; background:var(--paper); border-bottom:1px solid var(--rule); }
+.sl-people-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 16%; transform:scale(1.3); transform-origin:50% 8%; transition:transform .6s cubic-bezier(.22,1,.36,1); }
+.sl-people-name { display:flex; align-items:baseline; gap:10px; padding-top:12px; font-size:16px; }
+.sl-people-num { font:400 11px/1 var(--font-plex),monospace; color:var(--accent); }
+.sl-people-name > span:last-child { margin-left:auto; color:var(--accent); transition:transform .3s cubic-bezier(.22,1,.36,1); }
+@media (hover:hover) {
+ .sl-people-list a:hover .sl-people-photo img { transform:scale(1.38) translateY(-1.5%); }
+ .sl-people-list a:hover .sl-people-name > span:last-child { transform:translate(3px,-3px); }
+}
+@media (max-width:767px) { .sl-people-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } .sl-people-name { font-size:14.5px; } }
+@media (prefers-reduced-motion:reduce) { .sl-people-photo img,.sl-bill-bar i { transition:none; } }
