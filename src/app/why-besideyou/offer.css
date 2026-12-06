@@ -186,3 +186,10 @@
  .of-pillar:hover h3 .by-hl { background-size:100% 2px; }
  .of-pillar:hover .of-pillar-label { color:var(--ink); transition:color .3s; }
 }
+
+/* 24.5: the plane section's own heading (label, then grey and ink). In pinned mode the section
+   spans the viewport, so the heading keeps the page's text column. */
+.of-flight-head { margin-bottom:40px; }
+.of-flight-head h2 { max-width:24ch; margin-top:8px; text-wrap:balance; }
+.of-flight[data-mode=pinned] .of-flight-head { width:min(calc(100% - 48px),1240px); margin-inline:auto; }
+@media (max-width:767px) { .of-flight-head { margin-bottom:28px; } .of-flight[data-mode=pinned] .of-flight-head { width:calc(100% - 40px); } }

@@ -4,7 +4,7 @@
 // Rules: no prices, no em dashes, never call BesideYou an agency, no made-up numbers, no volume promises.
 
 export const meta = {
- title: "How It Works: Cold Email, Pay Per Qualified Call | BesideYou",
+ title: "How It Works: Cold Email, First Send in 3 Weeks | BesideYou",
  description: "How BesideYou works, step by step: we find your buyers through cold email, you keep the system, and from month two, no qualified calls means no base fee.",
 } as const;
 
@@ -140,7 +140,7 @@ export const qualified = {
 // on the call. This section explains the model against the usual retainer instead.
 export const terms = {
  eyebrow: "The model",
- title: "Pay Per Qualified Call.", // LOCKED offer name.
+ title: "Pay Per Qualified Call, next to the usual monthly fee.", // Offer name stays first (24.3).
  compare: {
   label: "The usual monthly fee compared with BesideYou",
   topic: "Compared on",

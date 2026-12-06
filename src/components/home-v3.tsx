@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { problem, solutionsPreview, whoPreview, whyCheck } from "@/content/home";
+import { problem, risk, solutionsPreview, whoPreview, whyCheck } from "@/content/home";
 import { solutions } from "@/content/solutions";
 import { faq } from "@/content/faq";
-import { Questions } from "@/components/questions";
+import { FaqTabs } from "@/components/faq-tabs";
 import { FaqData } from "@/components/structured-data";
 import { HomeWhoPeople } from "@/components/home-who-people";
 import { HomeWhyCheck } from "@/components/home-why-check";
@@ -47,6 +47,18 @@ export function HomeSolutions() {
  </section>;
 }
 
+// 3b. Your risk, in writing (round 2 fix 11): a ruled list, no cards, no icons.
+export function HomeRisk() {
+ return <section className="by-section" aria-labelledby="hm-risk-title">
+  <div className="by-grid"><Head eyebrow={risk.eyebrow} title={risk.title} id="hm-risk-title" wide /><p className="by-span7 hm-risk-text hm-rv hm-rise">{risk.text}</p></div>
+  <ol className="hm-risk">{risk.rows.map((row, k) => <li className="hm-rv hm-rise" style={order(k)} key={row.label}>
+   <span className="hm-risk-num" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span>
+   <span className="hm-risk-label">{row.label}</span>
+   <p><strong>{row.strong}</strong>{row.rest && <> {row.rest}</>}</p>
+  </li>)}</ol>
+ </section>;
+}
+
 // 4. The four people, live in 3D (components/home-who-people.tsx), each linking to their chapter.
 export function HomeWho() {
  return <section className="by-section" aria-labelledby="hm-who-title">
@@ -69,6 +81,6 @@ export function HomeWhy() {
 export function HomeFaq() {
  return <section className="by-section hm-faq" aria-labelledby="hm-faq-title">
   <FaqData items={faq.items} />
-  <div className="by-grid"><Head eyebrow={faq.eyebrow} title={faq.title} id="hm-faq-title" /><div className="by-span7"><Questions phoneLimit={5} items={faq.items} itemClassName="hm-rv hm-rise" /></div></div>
+  <div className="by-grid"><Head eyebrow={faq.eyebrow} title={faq.title} id="hm-faq-title" /><div className="by-span7 hm-rv hm-rise"><FaqTabs groups={faq.groups} more={faq.more} /></div></div>
  </section>;
 }

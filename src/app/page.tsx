@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { meta } from "@/content/home";
 import { HomeHero } from "@/components/home-hero";
-import { HomeFaq, HomeProblem, HomeSolutions, HomeWho, HomeWhy } from "@/components/home-v3";
+import { HomeFaq, HomeProblem, HomeRisk, HomeSolutions, HomeWho, HomeWhy } from "@/components/home-v3";
 import { CaseStudies } from "@/components/case-studies";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import "./home.css";
@@ -17,6 +17,7 @@ export default function HomePage() {
   <HomeHero />
   <HomeProblem />
   <HomeSolutions />
+  <HomeRisk />
   <HomeWho />
   <HomeWhy />
   <CaseStudies rv="hm-rv hm-rise" />

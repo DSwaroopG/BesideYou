@@ -87,7 +87,7 @@ export function HomeWhyCheck() {
 
 function Standard({ marks = null, lit = null }: { marks?: readonly boolean[] | null; lit?: readonly boolean[] | null }) {
  return <aside className="hm-std" aria-label={standard.label}>
-  <p className="hm-std-head"><span>{standard.label}</span></p>
+  <p className="hm-std-head"><span>{standard.label}</span><span className="hm-std-tag">{standard.tag}</span></p>
   <dl className="hm-std-rows">{standard.rows.map(([label, value], k) => <div className="hm-std-row" key={label} data-mark={marks ? String(marks[k]) : "none"}>
    <dt>{label}</dt><dd>{value}</dd>
    <i className="hm-mark" aria-hidden="true" />

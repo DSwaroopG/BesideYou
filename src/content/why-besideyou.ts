@@ -6,7 +6,7 @@
 // no made-up numbers, no "Pilot", "Pipeline" or "qualified conversations".
 
 export const meta = {
- title: "Why BesideYou: Pay Per Qualified Call | BesideYou",
+ title: "Why BesideYou: Pay Per Qualified Call, Keep the System",
  description: "Why founder-led B2B firms choose BesideYou: you keep the system, you decide which calls count, and from month two, no qualified calls means no base fee.",
 } as const;
 
@@ -20,6 +20,10 @@ export const intro = {
 export const flight = {
  description: "A gray plane circles in a holding pattern above a runway while a white plane with a gold tail flies straight in and lands.",
  hint: "Scroll to fly",
+ // 24.5 (option 1): visible label and two-tone heading above the scene.
+ label: "Circling versus landing",
+ muted: "Most firms bill the same every month.",
+ title: "From month two, ours drops to zero in a month with no qualified calls.",
  beats: [
   { at: 0, title: "Most firms bill you monthly.", line: "Like a plane circling: the bill keeps running, calls or not." },
   { at: .22, title: "Pay Per Qualified Call.", line: "One straight route to a call on your calendar." }, // LOCKED offer name in the title.

@@ -388,3 +388,24 @@
 @media (prefers-reduced-motion:reduce) { .hm-link::before,.hm-link::after,.hm-contrast-row .hm-ours { transition:none!important; } }
 /* The hero card's dotted grid reaches 40px past the card; at laptop widths that pushed the page 16px sideways. */
 .by-hero { overflow-x:clip; }
+
+/* 24.2: the checklist is one example, not the only kind of client. */
+.hm-std-head { flex-wrap:wrap; }
+.hm-std-tag { color:var(--ink-45); letter-spacing:.08em; }
+
+/* ---------- Your risk, in writing (round 2 fix 11) ----------
+   A ruled list: number, mono label, the promise in ink with the detail after it. */
+.hm-risk-text { grid-column:1 / span 7; margin-top:-8px; font-size:18px; line-height:1.55; color:var(--ink-70); }
+.hm-risk { margin:40px 0 0; padding:0; list-style:none; border-bottom:1px solid var(--rule); }
+.hm-risk li { display:grid; grid-template-columns:44px 180px minmax(0,1fr); gap:0 24px; align-items:baseline; padding:20px 0; border-top:1px solid var(--rule); }
+.hm-risk-num { font:400 12px/1.6 var(--font-plex),monospace; color:var(--accent); }
+.hm-risk-label { font:400 11.5px/1.6 var(--font-plex),monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-45); }
+.hm-risk p { margin:0; font-size:clamp(17px,1.5vw,19px); line-height:1.5; color:var(--ink-70); }
+.hm-risk strong { font-weight:500; color:var(--ink); }
+@media (max-width:767px) {
+ .hm-risk-text { font-size:16px; margin-top:0; }
+ .hm-risk { margin-top:24px; }
+ .hm-risk li { grid-template-columns:28px minmax(0,1fr); gap:4px 8px; padding:16px 0; }
+ .hm-risk p { grid-column:2; font-size:16px; }
+}
+.hm-risk li { --d:calc(var(--k) * 90ms); }

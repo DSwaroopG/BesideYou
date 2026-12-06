@@ -78,8 +78,10 @@ function GuidedBrief() {
   const skipReferrals = second === "referrals" || second === "network";
   const third = (["pricing", "own", "test", "calls", "referrals", "fit"] as const).find(id => goal.includes(id) && !(id === "referrals" && skipReferrals)) ?? "none";
   // Keys follow the choice, so typing the company updates the text without re-animating it.
-  return ([["first", copy.agenda.first], [`second-${second}`, copy.agenda.second[second]], [`third-${third}`, copy.agenda.third[third]], ["last", copy.agenda.last]] as const)
-   .map(([key, line]) => ({ key, text: line.replace("{company}", co) }));
+  // Item 2 is fixed (round 2 fix 12): ten named buyers, whatever the answers. `second` still
+  // decides whether item 3 can talk about referrals.
+  return ([["first", copy.agenda.first, ""], ["named", copy.agenda.named, copy.agenda.namedNote], [`third-${third}`, copy.agenda.third[third], ""], ["last", copy.agenda.last, ""]] as const)
+   .map(([key, line, note]) => ({ key, text: line.replace("{company}", co), note }));
  }, [company, today, goal]);
 
  // Focus follows the flow (never on first load, so the page doesn't jump).
@@ -170,14 +172,13 @@ function GuidedBrief() {
   if (react) setReaction(on ? id : "");
  };
  const err = (field: Field) => errors[field] ? <p className="by-field-error ct-error" id={`ct-${field}-error`}>{plainCopy.errors[errors[field]!]}</p> : null;
- const firstName = name.trim().split(/\s+/)[0] || "";
  const sent = status === "success";
 
  return <section className="by-section ct-stage" data-state={sent ? "sent" : "open"} aria-labelledby="ct-flow-title">
   <h2 id="ct-flow-title" className="by-sr-only">Your brief</h2>
   <Route step={sent ? LAST + 1 : step} onGo={go} disabled={sent} />
 
-  {flown ? <Done name={firstName} doneRef={doneRef} agenda={agenda} /> : <div className="by-grid ct-stage-grid">
+  {flown ? <Done email={email.trim()} doneRef={doneRef} agenda={agenda} /> : <div className="by-grid ct-stage-grid">
    <div className="by-span7 ct-flow-col">
     <form className="ct-flow" noValidate onSubmit={submit} data-started={started || undefined} aria-busy={status === "sending"}>
      <div className="ct-step" key={step} data-dir={dir} ref={stepRef}>
@@ -318,9 +319,9 @@ function Route({ step, onGo, disabled }: { step: number; onGo: (step: number) =>
 }
 
 // The card that builds itself: the brief, the agenda, and both clocks.
-type Agenda = Array<{ key: string; text: string }>;
+type Agenda = Array<{ key: string; text: string; note: string }>;
 function AgendaList({ items }: { items: Agenda }) {
- return <ol>{items.map((item, k) => <li key={item.key}><span aria-hidden="true">{k + 1}</span>{item.text}</li>)}</ol>;
+ return <ol>{items.map((item, k) => <li key={item.key}><span aria-hidden="true">{k + 1}</span><div>{item.text}{item.note && <small className="ct-agenda-note">{item.note}</small>}</div></li>)}</ol>;
 }
 function LiveCard({ step, who, outbound, objective, email, agenda }: { step: number; who: string; outbound: string; objective: string; email: string; agenda: Agenda }) {
  const rows: Array<[string, string, number]> = [[copy.card.rows.who, who, 0], [copy.card.rows.today, outbound, 1], [copy.card.rows.goal, objective, 2], [copy.card.rows.email, email, 3]];
@@ -354,16 +355,18 @@ function Clocks() {
  </div>;
 }
 
-function Done({ name, doneRef, agenda }: { name: string; doneRef: RefObject<HTMLHeadingElement | null>; agenda: Agenda }) {
+// After sending (round 2 fix 13): the brief stays the only action, but the visitor can book a time
+// straight away. The link is one setting (NEXT_PUBLIC_BOOKING_URL, India now, a US link later);
+// without it the button and "Or skip the wait" are left out.
+const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
+function Done({ email, doneRef, agenda }: { email: string; doneRef: RefObject<HTMLHeadingElement | null>; agenda: Agenda }) {
  const done = copy.done;
  return <div className="by-grid ct-done-grid"><div className="by-span7 ct-done" role="status">
   <p className="by-eyebrow">{done.eyebrow}</p>
-  <h3 className="ct-done-title" ref={doneRef} tabIndex={-1}>{name ? done.title.replace("{name}", name) : done.title.replace(", {name}", "")}</h3>
-  <p className="ct-lead">{done.lead}</p>
-  <ol className="ct-timeline">{done.steps.map(([title, when], k) => <li key={title} data-state={k === 0 ? "done" : k === 1 ? "now" : "next"} style={order(k)}>
-   <i aria-hidden="true" /><span>{title}</span><span>{when}</span>
-  </li>)}</ol>
-  <Clocks />
+  <h3 className="ct-done-title" ref={doneRef} tabIndex={-1}>{done.title}</h3>
+  <p className="ct-lead">{done.lead}{BOOKING_URL && <> {done.skip}</>}</p>
+  {BOOKING_URL && <p className="ct-book"><a className="by-action" href={BOOKING_URL} target="_blank" rel="noopener" data-umami-event="book_after_brief">{done.book}<span aria-hidden="true">↗</span><span className="by-sr-only"> (opens in a new tab)</span></a><small>{done.bookNote}</small></p>}
+  <p className="ct-done-email">{email ? done.email.replace("{email}", email) : done.emailFallback}</p>
   <p className="ct-done-links">
    <Link className="by-text-link" href="/#hm-why-title">{done.play}<span aria-hidden="true">↗</span></Link>
    <Link className="by-text-link" href="/how-it-works">{done.how}<span aria-hidden="true">↗</span></Link>

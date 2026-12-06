@@ -197,3 +197,13 @@
  .ct-done-title { font-size:30px; }
  .ct-timeline span:first-of-type { font-size:16px; }
 }
+
+/* Round 2 fixes 12 and 13: the named-buyers agenda line has a smaller second line; the success
+   screen offers to book now, then the email reassurance under a hairline. */
+.ct-agenda-note { display:block; margin-top:2px; font-size:13px; line-height:1.45; color:var(--ink-45); }
+.ct-book { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:22px; }
+.ct-book small { font:400 12px/1.5 var(--font-plex),monospace; letter-spacing:.04em; color:var(--ink-45); }
+.ct-done-email { margin-top:24px; padding-top:18px; border-top:1px solid var(--rule); font-size:15px; line-height:1.55; color:var(--ink-70); }
+@media (max-width:767px) { .ct-book .by-action { width:100%; } }
+/* The fly-away after sending belongs to the brief card only, not the agenda card on the success screen. */
+.ct-stage[data-state] .ct-done-card .ct-card,.ct-done-card .ct-card { animation:none; opacity:1; transform:none; }

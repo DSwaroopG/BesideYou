@@ -5,7 +5,7 @@
 import { CTAS } from "@/content/cta";
 
 export const meta = {
- title: "Plan Your First Calls | BesideYou",
+ title: "Contact: Plan Your First Calls | BesideYou",
  description: "Send a short brief and plan your first calls with BesideYou. Bring your hard questions: it’s you checking us out, not us pitching you.",
 } as const;
 
@@ -134,16 +134,9 @@ export const guided = {
  },
  agenda: {
   first: "How {company} wins clients today",
-  second: {
-   agency: "What an agency keeps when you leave, and what you’d keep with us",
-   self: "Where your hours go now, and what you could hand over",
-   referrals: "A steady second channel next to referrals",
-   network: "A steady second channel next to referrals",
-   linkedin: "Why we stick to email, and how it fits next to LinkedIn",
-   events: "Reaching buyers who haven’t found you yet",
-   inbound: "Reaching buyers who haven’t found you yet",
-   none: "Where your next clients are most likely to come from",
-  },
+  // Fix 12 (round 2): item 2 is the same for every path through the brief.
+  named: "10 real buyers from your market, named.",
+  namedNote: "So you see who we would write to before you decide anything.",
   third: {
    pricing: "The numbers for your market, before you sign anything",
    own: "What you’d own: the list, the email addresses and the emails",
@@ -155,16 +148,18 @@ export const guided = {
   },
   last: "Your questions. Bring the hard ones.",
  },
+ // Fix 13 (round 2): the success screen offers to book now. The booking link is one setting,
+ // NEXT_PUBLIC_BOOKING_URL in Vercel; without it the button and "Or skip the wait" stay hidden.
  done: {
-  eyebrow: "Brief sent",
+  eyebrow: "05 · Sent",
   stamp: "Received",
-  title: "It’s with us, {name}.",
-  lead: "We’ll read it properly and reply within one business day to set a time.",
-  steps: [
-   ["Brief received", "Just now"],
-   ["We reply to set a time", "Within one business day"],
-   ["Your planning call", "Bring the hard questions"],
-  ],
+  title: "Your brief is with us.",
+  lead: "We reply within one business day.",
+  skip: "Or skip the wait:",
+  book: "Pick a time now",
+  bookNote: "30 minutes · shown in your time zone",
+  email: "Prefer email? You don’t need to do anything else. We’ll write to {email}.",
+  emailFallback: "Prefer email? You don’t need to do anything else. We’ll write to you.",
   play: "While you wait, try the call game",
   how: "See how it works",
  },

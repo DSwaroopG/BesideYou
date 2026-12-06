@@ -6,7 +6,7 @@
 // Rules: no prices or commercial terms, no em dashes, never call BesideYou an agency, no made-up numbers.
 
 export const meta = {
- title: "What You Get: Find Buyers, Book Sales Calls | BesideYou",
+ title: "What You Get: From Buyer List to Booked Call | BesideYou",
  description: "Everything we do to put sales calls on your calendar: finding buyers, checking fit, cold email, follow-ups, booking and a monthly report. Pay Per Qualified Call.",
 } as const;
 
@@ -120,15 +120,14 @@ export const offer = {
  link: "Why it works this way",
 } as const;
 
+// 24.7: the "Who it's for" section is now this one link.
 export const who = {
- eyebrow: "Who it’s for",
- title: "Founder-led B2B firms where the founder still sells.",
  link: "See who we help",
 } as const;
 
 export const provide = {
  eyebrow: "Your part",
- title: "You do very little.",
+ title: "Your part: about an hour, then you take the calls.",
  items: [
   "A 30-minute call about your buyers.",
   "Sign your buyer checklist.",

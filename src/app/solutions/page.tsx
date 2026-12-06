@@ -6,7 +6,6 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { firstEmail, intro, keep, meta, offer, provide, solutions, who } from "@/content/solutions";
 import { SolutionCards } from "@/components/solution-cards";
 import { FirstEmail } from "@/components/first-email";
-import { examples } from "@/content/who-we-work-with";
 import "./solutions.css";
 
 export const metadata = pageMetadata(meta.title, meta.description, "/solutions", true);
@@ -39,14 +38,8 @@ export default function SolutionsPage() {
    <div className="by-span8 sl-rv sl-rise"><p className="by-eyebrow">{offer.eyebrow}</p><h2 id="sl-offer-title" style={{ marginTop: 8 }}>{offer.title}</h2><Link className="by-text-link" href="/why-besideyou">{offer.link}<span aria-hidden="true">↗</span></Link></div>
   </section>
 
-  <section className="by-section" aria-labelledby="sl-who-title">
-   <div className="by-grid"><SectionHead eyebrow={who.eyebrow} title={who.title} id="sl-who-title" />
-    <div className="by-span7 sl-rv sl-rise">
-     <ul className="sl-who">{examples.map(example => <li key={example.id}><Link href={`/who-we-help#${example.id}`}>{example.name}<span aria-hidden="true">↗</span></Link></li>)}</ul>
-     <Link className="by-text-link" href="/who-we-help">{who.link}<span aria-hidden="true">↗</span></Link>
-    </div>
-   </div>
-  </section>
+  {/* 24.7: the "Who it's for" section became one line pointing to Who We Help. */}
+  <p className="sl-who-line sl-rv sl-rise"><Link className="by-text-link" href="/who-we-help">{who.link}<span aria-hidden="true">↗</span></Link></p>
 
   <section className="by-section by-grid sl-trade" aria-label="Your part and what you keep">
    <div className="sl-half sl-rv sl-rise">

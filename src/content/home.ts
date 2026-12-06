@@ -29,10 +29,25 @@ export const solutionsPreview = {
  link: "See what’s included",
 } as const;
 
+// Fix 11 (round 2, exact copy from Subham): what the buyer risks, in one ruled list. Every line is
+// in the signed agreement.
+export const risk = {
+ eyebrow: "Your risk, in writing",
+ title: "What you risk, before you sign anything.",
+ text: "Every line here is in the agreement you sign. Read them in five seconds, then judge us on the calls.",
+ rows: [
+  { label: "Market check", strong: "Market too small? Your setup fee comes back.", rest: "We check before the first email, and stop if it fails." },
+  { label: "No calls", strong: "From month two: no qualified calls, no base fee.", rest: "" },
+  { label: "Exit", strong: "A month with no qualified calls? Leave that same day.", rest: "" },
+  { label: "Ownership", strong: "You keep the list, the domains and the emails.", rest: "During the work and after it." },
+  { label: "What counts", strong: "You decide what counts as a qualified call.", rest: "In writing, before we send a single email." },
+ ],
+} as const;
+
 export const whoPreview = {
  eyebrow: "Who it’s for",
  // LOCKED who-it-is-for line.
- title: "For founder-led teams whose growth still depends on reaching the right buyers, not more of them.",
+ title: "Built for founders who still do the selling.",
  more: "And other founder-led B2B sellers.",
  link: "See who we help",
 } as const;
@@ -41,10 +56,12 @@ export const whoPreview = {
 // an example Qualification Standard, using the real rules in docs/besideyou-company-context.md
 // (the right buyer, inside the market, at least two of four signals, and the call has to happen).
 export const whyCheck = {
- eyebrow: "Why BesideYou",
+ eyebrow: "What counts as a qualified call",
  title: "Would you pay for these calls? Tap and find out.",
  standard: {
   label: "Your buyer checklist",
+  // 24.2: marks the checklist as one example, not the only kind of client.
+  tag: "Example: a software studio’s checklist",
   rows: [
    ["Buyer", "A founder or the CTO"],
    ["Market", "Software companies that sell to other businesses"],

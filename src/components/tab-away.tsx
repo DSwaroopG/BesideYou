@@ -9,10 +9,10 @@ import { usePathname } from "next/navigation";
 // On /contact a started brief (the form sets data-started) gets its own line.
 const AWAY: Record<string, string> = {
  "/": "🟡 Referrals won’t call today",
- "/solutions": "🟡 Six jobs, done for you",
+ "/solutions": "🟡 Six things, all yours",
  "/how-it-works": "🟡 3 weeks to your first email",
- "/who-we-help": "🟡 Founder still selling?",
- "/why-besideyou": "🟡 No calls, no base fee",
+ "/who-we-help": "🟡 Still closing every deal?",
+ "/why-besideyou": "🟡 Still circling? Land a call",
  "/contact": "🟡 Plan your first calls",
 };
 const HALF_DONE = "🟡 Your brief is half done";

@@ -187,3 +187,8 @@
  .sl-provide li:hover .by-hl { background-size:100% 2px; }
  .sl-provide li:hover span[aria-hidden] { color:var(--ink); }
 }
+
+/* 24.7: one line in place of the "Who it's for" section. */
+.sl-who-line { margin:0 0 120px; padding-top:20px; border-top:1px solid var(--rule); }
+.sl-who-line .by-text-link { margin-top:0; }
+@media (max-width:767px) { .sl-who-line { margin-bottom:56px; } }
